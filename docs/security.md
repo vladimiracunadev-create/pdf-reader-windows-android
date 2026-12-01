@@ -7,7 +7,7 @@ Los PDF son contenido no confiable. Se renderizan con PDF.js dentro de una aplic
 Electron usa `contextIsolation: true`, `nodeIntegration: false` y `sandbox: true`. El renderer no recibe acceso general al sistema de archivos; el preload expone solo abrir/leer rutas PDF.
 
 ## Android
-La selección usa el selector de archivos del sistema. El APK v0.3.3 no declara acceso amplio al almacenamiento ni `INTERNET`; solo conserva el permiso interno `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` generado por Android. CI abre los metadatos del APK ya compilado y falla si reaparece un permiso prohibido. `@capacitor/share` delega en la hoja del sistema sin añadir permiso de red a PDF Reader.
+La selección usa el selector de archivos del sistema. El APK v0.3.4 no declara acceso amplio al almacenamiento ni `INTERNET`; solo conserva el permiso interno `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` generado por Android. CI abre los metadatos del APK ya compilado y falla si reaparece un permiso prohibido. `@capacitor/share` delega en la hoja del sistema sin añadir permiso de red a PDF Reader.
 
 ## Privacidad
 - no hay cuentas;
@@ -23,4 +23,4 @@ Las subidas motivadas por vulnerabilidades publicadas se registran en [Actualiza
 El gate de CI combina dos comprobaciones complementarias. `pnpm audit --prod --audit-level high` cubre el árbol de producción. `pnpm verify:runtime` consulta OSV.dev con la versión exacta de las dependencias que se distribuyen dentro de los artefactos: cubre Electron, que vive en `devDependencies` porque solo se usa para construir y ejecutar, pero cuyo binario viaja dentro del instalador de Windows y por eso no aparecía en la auditoría de producción.
 
 ## Firma
-La fase v0.3.3 no incluye firma Authenticode de ejecutables Windows. El APK Android release se alinea y firma con la misma clave persistente de v0.1.0, reconstruida desde GitHub Actions Secrets; `apksigner` valida el artefacto antes de publicarlo. La clave nunca entra al repositorio ni a los artifacts intermedios.
+La fase v0.3.4 no incluye firma Authenticode de ejecutables Windows. El APK Android release se alinea y firma con la misma clave persistente de v0.1.0, reconstruida desde GitHub Actions Secrets; `apksigner` valida el artefacto antes de publicarlo. La clave nunca entra al repositorio ni a los artifacts intermedios.

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-01
+
 ### Security
 - Electron sube de `44.0.0` a `44.10.1` y deja corregidos ocho advisories publicados contra la rama 44: CVE-2026-115570 (alta), CVE-2026-113796, CVE-2026-114121, CVE-2026-113800 y CVE-2026-113798 (medias), y CVE-2026-114122, CVE-2026-114124 y CVE-2026-113797 (bajas). El detalle, la exposición real y el criterio para permanecer en la rama 44 están en [Actualizaciones de seguridad por CVE](docs/security-updates.md).
 - `pnpm check` incorpora `verify:runtime`, que consulta OSV.dev con la versión exacta de las dependencias que se distribuyen dentro de los artefactos y falla si alguna tiene advisories. Cierra el hueco por el que `pnpm audit --prod` no cubría Electron, declarado en `devDependencies` pero empaquetado en el instalador de Windows.
@@ -11,6 +13,10 @@
 - `pdfjs-dist` sube a `6.4.299` y `electron-builder` a `26.18.0`. También mantenimiento, sin advisories en OSV.dev para ninguna de las versiones implicadas.
 - `pdfjs-dist` sube a `6.5.438`, `electron` a `44.10.2` y `@capacitor/assets` a `4.0.0`. Es mantenimiento: OSV.dev no reporta advisories ni para las versiones anteriores ni para las nuevas. `@capacitor/assets` es una herramienta de desarrollo que solo se ejecuta en `pnpm android:assets` para regenerar iconos y splash, no entra en ningun artefacto distribuido, y los iconos versionados siguen siendo los mismos.
 - Dependabot ignora las actualizaciones *major* de `electron` y agrupa Capacitor en un único PR. Las *minor* y *patch* de Electron siguen llegando solas, que es por donde entran las correcciones de seguridad de la rama; las *major* se evalúan a mano porque cambian Chromium y Node en el runtime distribuido. El criterio está en [Actualizaciones de seguridad por CVE](docs/security-updates.md).
+- `electron` sube de `44.10.2` a `44.11.6` y Capacitor de `8.6.0` a `8.6.2` en `core`, `android` y `cli`. Es mantenimiento: OSV.dev no reporta advisories ni para las versiones anteriores ni para las nuevas. Los paquetes de Capacitor suben en el mismo lote porque `@capacitor/android` exige el peer `@capacitor/core` compatible, y `android/capacitor.settings.gradle` se regenera con `pnpm android:sync`.
+- Android sube `versionCode` a `7` y `versionName` a `0.3.4`, conservando package name y clave de firma.
+- `docs/technical-audit.md` dejaba de listar las dependencias realmente fijadas y declaraba PDF.js `6.3.289`, Electron `44.0.0`, Capacitor `8.5.0`, Share `8.0.1` y electron-builder `26.15.3`. Ahora refleja las versiones vigentes.
+- El dossier integral y su versión PDF declaran la versión analizada `0.3.4` y aclaran que la evidencia de artefactos descargados e instalados corresponde al release `v0.3.3`, porque esta versión no cambia código de producto.
 
 ### Fixed
 - Los cinco PR de dependabot abiertos ya pueden integrarse: subir un único paquete de Capacitor dejaba `android/capacitor.settings.gradle` desincronizado, porque ese archivo versionado incrusta rutas `node_modules/.pnpm` que incluyen la versión del peer, y el paso `git diff --exit-code -- android` de CI fallaba.

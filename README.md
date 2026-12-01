@@ -32,9 +32,9 @@ El PDF se procesa localmente con Mozilla PDF.js. No existe backend, cuenta, publ
 
 ## 📱 Android primero
 
-`v0.3.3` reúne las correcciones móviles de continuidad, áreas seguras y objetivos táctiles con la validación ampliada y reproducible. Windows permite compartir copiando un resumen local al portapapeles. La validación actual combina 29 pruebas Node, 47 casos Electron, 21 casos Web localhost y 21 casos sobre la APK Android debug instalada. La prueba en teléfono físico sigue explícitamente no ejecutada.
+`v0.3.4` reúne las correcciones móviles de continuidad, áreas seguras y objetivos táctiles con la validación ampliada y reproducible. Windows permite compartir copiando un resumen local al portapapeles. La validación actual combina 29 pruebas Node, 47 casos Electron, 21 casos Web localhost y 21 casos sobre la APK Android debug instalada. La prueba en teléfono físico sigue explícitamente no ejecutada.
 
-| Superficie Android | Estado en v0.3.3 |
+| Superficie Android | Estado en v0.3.4 |
 |---|---|
 | Compatibilidad | Android 7.0+ · API mínima 24 · objetivo API 36 |
 | Instalación | APK release firmado para descarga directa desde GitHub |
@@ -57,7 +57,7 @@ El PDF se procesa localmente con Mozilla PDF.js. No existe backend, cuenta, publ
 5. Instala y pulsa **Seleccionar PDF**.
 6. La primera apertura de cada versión pregunta si quieres usar PDF Reader por defecto. Pulsa **Configurar ahora**, elige **PDF Reader** y después **Siempre** en el selector de Android.
 
-La clave de firma es la misma usada desde `v0.1.0`, por lo que `v0.3.3` puede instalarse como actualización sin cambiar la identidad criptográfica de la app. El procedimiento está en [Compilar y publicar Android](docs/android.md).
+La clave de firma es la misma usada desde `v0.1.0`, por lo que `v0.3.4` puede instalarse como actualización sin cambiar la identidad criptográfica de la app. El procedimiento está en [Compilar y publicar Android](docs/android.md).
 
 ## ✅ Estado verificable
 
@@ -198,7 +198,7 @@ Los `.exe` quedan en `release/windows/`. La versión comunitaria no está firmad
 - [Roadmap](ROADMAP.md)
 - [Contribuir](CONTRIBUTING.md)
 
-## ⚠️ Límites de v0.3.3
+## ⚠️ Límites de v0.3.4
 
 - Los PDF con contraseña todavía no tienen un diálogo dedicado.
 - Los documentos escaneados sin capa de texto se pueden leer visualmente, pero no buscar por contenido.

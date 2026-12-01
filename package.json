@@ -1,6 +1,6 @@
 {
   "name": "pdf-reader-windows-android",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "description": "Lector PDF moderno, simple y de solo lectura para Windows, Android y navegador.",
   "homepage": "https://vladimiracunadev-create.github.io/pdf-reader-windows-android/",
@@ -43,15 +43,15 @@
     "release:check": "pnpm check && pnpm build:pages"
   },
   "dependencies": {
-    "@capacitor/core": "8.6.0",
+    "@capacitor/core": "8.6.2",
     "@capacitor/share": "8.0.3",
     "pdfjs-dist": "6.5.438"
   },
   "devDependencies": {
-    "@capacitor/android": "8.6.0",
+    "@capacitor/android": "8.6.2",
     "@capacitor/assets": "4.0.0",
-    "@capacitor/cli": "8.6.0",
-    "electron": "44.10.2",
+    "@capacitor/cli": "8.6.2",
+    "electron": "44.11.6",
     "electron-builder": "26.18.0"
   },
   "build": {
@@ -95,6 +95,6 @@
   "type": "module",
   "packageManager": "pnpm@11.19.0",
   "pdfReader": {
-    "androidVersionCode": 6
+    "androidVersionCode": 7
   }
 }

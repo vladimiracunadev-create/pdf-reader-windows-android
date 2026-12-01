@@ -21,6 +21,8 @@
 - [Política de privacidad](privacy.md)
 - [AI policy](ai-policy.md)
 - [ADR 0001](adr/0001-cross-platform-shells.md)
+- [Notas y verificación v0.3.4](releases/v0.3.4.md)
+- [Evidencia de release v0.3.4](../reports/release-evidence-v0.3.4.md)
 - [Notas y verificación v0.3.3](releases/v0.3.3.md)
 - [Evidencia de publicación v0.3.3](../reports/release-evidence-v0.3.3.md)
 - [Matriz PDF, funcional y móvil 2026-09-28](../reports/pdf-functional-validation-2026-09-28.md)
