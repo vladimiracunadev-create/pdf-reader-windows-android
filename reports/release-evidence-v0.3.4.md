@@ -1,10 +1,12 @@
 # Evidencia de release v0.3.4
 
-Estado: **PREPARADO, NO PUBLICADO** al 2026-12-01. No existe tag `v0.3.4` ni release en GitHub, y por tanto no hay artefactos descargados, hashes publicados ni instalación verificada. Este informe registra únicamente los gates que sí se ejecutaron sobre la rama, y declara explícitamente lo que no se ejecutó. Se completará con la evidencia posterior al tag cuando el release se publique.
+Estado: **PUBLICADO; ARTEFACTOS DESCARGADOS, HASHES Y FIRMA VERIFICADOS; SIN COBERTURA FUNCIONAL PROPIA** el 2026-12-01. Release: https://github.com/vladimiracunadev-create/pdf-reader-windows-android/releases/tag/v0.3.4. Commit/tag: `467f2b7de0cabda5198995b7ad4e44c022e008f5` / `v0.3.4`.
+
+No se ejecutaron suites funcionales sobre esta versión. Lo que sigue distingue explícitamente lo verificado de lo no ejecutado, y no presenta ningún gate verde como prueba de flujo de lectura.
 
 ## Alcance de la versión
 
-`0.3.4` es mantenimiento de dependencias. No modifica `src/`, `desktop/` ni el código Java de Android. Sube `electron` a `44.11.6`, Capacitor a `8.6.2` en `core`/`android`/`cli`, regenera `android/capacitor.settings.gradle` y coordina versión, `versionCode 7` y documentación.
+`0.3.4` es mantenimiento de dependencias. No modifica `src/`, `desktop/` ni el código Java de Android. Sube `electron` a `44.11.6`, Capacitor a `8.6.2` en `core`/`android`/`cli`, regenera `android/capacitor.settings.gradle`, y coordina versión, `versionCode 7` y documentación. Integra los PR de dependabot #28 y #25, cerrados con el diagnóstico correspondiente.
 
 ## Evidencia previa al tag
 
@@ -16,21 +18,47 @@ Estado: **PREPARADO, NO PUBLICADO** al 2026-12-01. No existe tag `v0.3.4` ni rel
 | Auditoría de dependencias de producción | PASS · `pnpm audit --prod --audit-level high` sin vulnerabilidades conocidas |
 | Documentación integral | PASS · 20 Markdown y 20 PDF regenerados, enlaces, tablas y UTF-8 |
 | Landing y Pages | PASS · `pnpm build:pages` |
-| Sincronización Android | PASS · `pnpm android:sync` deja `android/` sin diferencias pendientes, que es el gate `git diff --exit-code -- android` de CI |
+| Sincronización Android | PASS · `pnpm android:sync` deja `android/` sin diferencias; es el gate `git diff --exit-code -- android` de CI |
+| CI del PR de integración | PASS · [run `46736743738`](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/actions/runs/46736743738), tres jobs |
 | Electron E2E | **NO EJECUTADO** sobre `0.3.4` |
 | Web localhost E2E | **NO EJECUTADO** sobre `0.3.4` |
 | Android Emulator E2E | **NO EJECUTADO** sobre `0.3.4` |
 | Corpus PDF de 16 variantes | **NO EJECUTADO** sobre `0.3.4` |
 | Android físico | **NO EJECUTADO** |
-| Tag, release y artefactos publicados | **NO EJECUTADO** · no existe `v0.3.4` |
-| Descarga, hashes e instalación limpia de artefactos públicos | **NO EJECUTADO** · depende del release |
 
 ## Automatización remota
 
-CI de la rama de integración ejecuta los tres jobs del workflow: `Web · tests + landing`, `Android · APK debug verificado` y `Windows · package`. El job Android compila la APK debug, comprueba `versionCode`/`versionName` contra `package.json` y falla si reaparece un permiso prohibido. El empaquetado Windows genera NSIS y portable.
+| Ejecución | Resultado |
+|---|---|
+| [Release `46747959120`](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/actions/runs/46747959120) | PASS · contrato tag/versión/notas (19s), APK release firmado (2m30s), instaladores Windows y publicación |
+
+El job Android del workflow comprueba por su cuenta la firma con `apksigner`, el `badging` contra `package.json`, la ausencia de permisos prohibidos y la presencia de `assets/public/vendor/pdf.worker.mjs` dentro del APK.
+
+## Descarga exacta del release
+
+Los cuatro archivos se descargaron con `gh release download v0.3.4` —por tag explícito, no por `latest`— en un directorio nuevo y vacío. `sha256sum -c SHA256SUMS.txt` devolvió OK en los tres artefactos.
+
+| Artefacto público | Bytes | SHA-256 | Resultado posterior a descarga |
+|---|---|---|---|
+| `PDF-Reader-Android-v0.3.4.apk` | 6212429 | `d2956ec3675a41d3091fde6f447cdfc131387e779a975baeae1f82f331d9f443` | PASS · hash, firma, metadatos y contenido |
+| `PDF-Reader-Windows-0.3.4-x64-Portable.exe` | 122101679 | `03ef3979a491291918cab0fcb6caec3e9cf652a711e8b80173e15386f1e1d3c4` | PASS · hash y tamaño; **ejecución NO VERIFICADA** |
+| `PDF-Reader-Windows-0.3.4-x64-Setup.exe` | 138964785 | `708b3fc0259d0e2f71128a04f2f510af40bf02b94f99ed793cea959a6d338fa1` | PASS · hash y tamaño; **ejecución NO VERIFICADA** |
+
+El fichero de checksums lista basenames reales (`./PDF-Reader-...`), no rutas internas de CI.
+
+### APK firmado publicado
+
+Verificado sobre el APK descargado, con `apksigner` y `aapt2` de build-tools 36.0.0:
+
+- Paquete `cl.vladimiracunadev.pdfreader`, `versionName=0.3.4`, `versionCode=7`, target/compile SDK 36.
+- Firma APK Signature Scheme v2 y v3, RSA 4096, un único firmante; certificado SHA-256 `8005f1d679b970f43f0c627ff3b668daafa3a4af9c7abbe6afa7cb19b2cb1a12`.
+- Ese certificado es **el mismo** registrado para `v0.3.3`, así que el APK se instala como actualización sin cambiar la identidad criptográfica de la app.
+- Solo declara `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; no declara Internet ni permisos generales de almacenamiento.
+- Contenido real del paquete: `assets/public/vendor/pdf.worker.mjs` (2436164 B) y `assets/public/app.js` con `APP_VERSION='0.3.4'`. Es decir, el artefacto no viaja vacío ni con la versión anterior incrustada.
 
 ## Límites que no se convertirán en PASS
 
-- Un CI verde y un `pnpm check` verde no son evidencia de flujo de lectura probado: las suites E2E de esta versión no se ejecutaron.
-- La evidencia funcional de referencia sigue siendo la de [`release-evidence-v0.3.3.md`](release-evidence-v0.3.3.md). Es válida como línea base porque `0.3.4` no cambia código de producto, y no se presenta como evidencia de `0.3.4`.
+- **No se instaló ni se ejecutó ningún artefacto de `0.3.4`.** No hubo instalación limpia en emulador ni en teléfono, no se abrió un PDF, y los instaladores Windows no se ejecutaron. Verificar hash, firma y contenido de un paquete no es verificar que la aplicación funciona.
+- Las suites E2E Electron (47), Web localhost (21) y Android emulador (21), y el corpus de 16 PDF, no se reejecutaron sobre `0.3.4`.
+- La evidencia funcional de referencia sigue siendo la de [`release-evidence-v0.3.3.md`](release-evidence-v0.3.3.md). Es una línea base razonable porque `0.3.4` no cambia código de producto —el `app.js` empaquetado solo difiere en la constante de versión—, pero no es evidencia de `0.3.4` y no se presenta como tal.
 - La prueba en teléfono Android físico permanece no ejecutada y no se infiere del emulador.
