@@ -5,7 +5,8 @@ const must=['README.md','LICENSE','CHANGELOG.md','SECURITY.md','pnpm-lock.yaml',
 for(const f of must)await access(f);
 if(!/^\d+\.\d+\.\d+$/.test(pkg.version))throw new Error('package.json debe usar SemVer');if(!Number.isInteger(pkg.pdfReader?.androidVersionCode))throw new Error('Falta androidVersionCode');
 const html=await readFile('src/index.html','utf8');if(!html.includes('SOLO LECTURA')&&!html.includes('Solo lectura'))throw new Error('Falta indicador de solo lectura');
-const app=await readFile('src/app.js','utf8');for(const bad of ['savePdf','writePdf','deletePage','addAnnotation'])if(app.includes(bad))throw new Error(`Función de edición no permitida: ${bad}`);
+if(!html.includes(`<dt>Versión</dt><dd>${pkg.version}</dd>`))throw new Error('El About de src/index.html no declara la versión de package.json');
+const app=await readFile('src/app.js','utf8');if(!app.includes(`const APP_VERSION='${pkg.version}'`))throw new Error('APP_VERSION de src/app.js inconsistente con package.json');for(const bad of ['savePdf','writePdf','deletePage','addAnnotation'])if(app.includes(bad))throw new Error(`Función de edición no permitida: ${bad}`);
 for(const marker of ['captureReadingAnchor','restoreReadingAnchor','Vista ampliada: desliza'])if(!app.includes(marker))throw new Error(`Experiencia de zoom incompleta: ${marker}`);
 const styles=await readFile('src/styles.css','utf8');for(const marker of ['width: max-content','justify-content: flex-start','margin-inline: auto'])if(!styles.includes(marker))throw new Error(`El visor puede volver a recortar una página ampliada: ${marker}`);
 const readme=await readFile('README.md','utf8');for(const marker of ['GitHub Pages','Windows','Android',`v${pkg.version}`,'Historial','WhatsApp'])if(!readme.includes(marker))throw new Error(`README incompleto: ${marker}`);
