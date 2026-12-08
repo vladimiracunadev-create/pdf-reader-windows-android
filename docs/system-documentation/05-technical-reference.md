@@ -29,10 +29,10 @@
 | `effectiveScale` | `(page) -> Promise<number>` | Calcula ancho, página o zoom manual |
 | `renderPage` | `({anchor?}?) -> Promise<void>` | Renderiza canvas con DPR <= 2 y cancela tarea previa |
 | `goPage`, `zoom`, `setFit`, `rotate` | `(...) -> Promise<void>` | Cambian vista y solicitan render |
-| `buildThumbnails` | `() -> Promise<void>` | Genera botones para todas las páginas y canvas hasta 120 |
+| `buildThumbnails` | `() -> Promise<void>` | Genera miniaturas bajo demanda en ventanas de 60, con botones de lote anterior y siguiente |
 | `pageText`, `searchDocument` | `(page/query) -> Promise<...>` | Extrae/cacha texto y crea resultados escapados |
 | `toggleSidebar`, `toggleSearch`, `toggleFullscreen` | `() -> void/Promise` | Controla paneles y Fullscreen API |
-| `shareReading` | `(file?, page?, total?) -> Promise<void>` | Capacitor Share, Web Share o WhatsApp Web |
+| `shareReading` | `(file?, page?, total?) -> Promise<void>` | Capacitor Share, portapapeles en Windows, `navigator.share` y por último WhatsApp Web |
 | `appPlatform`, `offerDefaultReader`, `configureDefaultReader` | `(...)` | Detecta superficie y abre configuración opcional |
 | `decodeBase64`, `openPendingAndroidPdf` | `(value?) -> Uint8Array/Promise` | Convierte payload Android y lo abre |
 | `startTouch`, `moveTouch`, `endTouch` | `(TouchEvent) -> void` | Pinza, swipe y doble toque |
@@ -44,7 +44,7 @@ Los handlers registrados al final conectan botones, teclado, resize, drag/drop, 
 
 `history-store.js` exporta `listHistory`, `getHistoryDocument`, `saveHistoryDocument`, `updateHistoryDocument`, `removeHistoryDocument` y `clearHistory`; todas abren/cerran la base y esperan la transacción. `requestResult`, `transactionDone` y `database` son internas.
 
-`utils.js` exporta `clamp`, `readingAnchorDelta`, `formatBytes`, `documentKey`, `historyId`, `touchDistance`, `buildShareText`, `buildSnippet`, `escapeHtml` y `highlightSnippet`. Son funciones puras; `highlightSnippet` depende del escape previo para que el uso posterior de `innerHTML` no interprete contenido del PDF.
+`utils.js` exporta `clamp`, `readingAnchorDelta`, `formatBytes`, `documentKey`, `historyId`, `touchDistance`, `buildShareText`, `buildSnippet`, `escapeHtml`, `highlightSnippet`, `pageTurnFromSwipe` y `thumbnailPageRange`. Son funciones puras; `highlightSnippet` depende del escape previo para que el uso posterior de `innerHTML` no interprete contenido del PDF.
 
 ## Adaptadores nativos
 
@@ -54,6 +54,7 @@ Los handlers registrados al final conectan botones, teclado, resize, drag/drop, 
 | `desktopPdf.openPath(path)` | Lee ruta validada por extensión | objeto o `{error}` |
 | `desktopPdf.startup()` | Ruta recibida al iniciar | `{path}` |
 | `desktopPdf.openDefaultApps()` | Abre `ms-settings:defaultapps` | promesa IPC |
+| `desktopPdf.copyShareText(text)` | Copia hasta 2000 caracteres al portapapeles | canal `share:copy-text` |
 | `desktopPdf.onExternalOpen(cb)` | Suscribe segunda apertura | callback con ruta |
 | `PdfIntent.getPendingPdf()` | Lee `ACTION_VIEW`, máximo 128 MiB | JSObject Base64 o rechazo |
 | `PdfIntent.requestDefault()` | Crea PDF temporal y abre resolver | resolución/rechazo |

@@ -11,11 +11,11 @@
 [![CI](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/actions/workflows/ci.yml/badge.svg)](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/actions/workflows/pages.yml/badge.svg)](https://vladimiracunadev-create.github.io/pdf-reader-windows-android/)
 [![Release](https://img.shields.io/github/v/release/vladimiracunadev-create/pdf-reader-windows-android?label=versi%C3%B3n&color=3157d5)](CHANGELOG.md)
-[![Android](https://img.shields.io/badge/Android-7%2B-3DDC84?logo=android&logoColor=white)](#-android-primero)
+[![Android](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)](#-android-primero)
 [![Telemetría](https://img.shields.io/badge/telemetr%C3%ADa-cero-2f9e67)](docs/privacy.md)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 
-📱 **[Descargar APK Android →](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/releases/latest/download/PDF-Reader-Android-v0.3.3.apk)** ·
+📱 **[Descargar APK Android →](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/releases/latest/download/PDF-Reader-Android-v0.4.0.apk)** ·
 🌐 **[Página del producto →](https://vladimiracunadev-create.github.io/pdf-reader-windows-android/)** ·
 ▶️ **[Probar en el navegador →](https://vladimiracunadev-create.github.io/pdf-reader-windows-android/app/)** ·
 📘 **[Manual de usuario →](docs/user-guide.md)**
@@ -32,7 +32,7 @@ El PDF se procesa localmente con Mozilla PDF.js. No existe backend, cuenta, publ
 
 ## 📱 Android primero
 
-`v0.4.0` (en `main`, todavía sin publicar) migra a Capacitor 9 y exige Android 8.0 o superior; el último release descargable es `v0.3.4`. Windows permite compartir copiando un resumen local al portapapeles. El detalle de lo probado está en la [evidencia de v0.4.0](reports/release-evidence-v0.4.0.md). La prueba en teléfono físico sigue explícitamente no ejecutada.
+`v0.4.0` migra a Capacitor 9 y exige Android 8.0 o superior. Quien use Android 7.x puede seguir en `v0.3.4`. Windows permite compartir copiando un resumen local al portapapeles. El detalle de lo probado está en la [evidencia de v0.4.0](reports/release-evidence-v0.4.0.md). La prueba en teléfono físico sigue explícitamente no ejecutada.
 
 | Superficie Android | Estado en v0.4.0 |
 |---|---|
@@ -50,7 +50,7 @@ El PDF se procesa localmente con Mozilla PDF.js. No existe backend, cuenta, publ
 
 ### Instalar el APK
 
-1. Descarga `PDF-Reader-Android-v0.3.3.apk` desde el [release más reciente](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/releases/latest).
+1. Descarga `PDF-Reader-Android-v0.4.0.apk` desde el [release más reciente](https://github.com/vladimiracunadev-create/pdf-reader-windows-android/releases/latest).
 2. Abre el archivo en Android.
 3. Si el sistema lo solicita, permite a tu navegador o gestor de archivos instalar aplicaciones desconocidas.
 4. Revisa el resumen: PDF Reader no debe solicitar acceso a cámara, micrófono, ubicación, contactos ni Internet.
@@ -63,21 +63,21 @@ La clave de firma es la misma usada desde `v0.1.0`, por lo que `v0.4.0` puede in
 
 | Superficie | Evidencia |
 |---|---|
-| 📄 Lectura | PDF.js `6.3.289`, worker separado, CMaps, fuentes estándar y decodificadores WASM empaquetados |
+| 📄 Lectura | PDF.js `6.5.438`, worker separado, CMaps, fuentes estándar y decodificadores WASM empaquetados |
 | 🧭 Navegación | anterior/siguiente, salto directo con Enter, miniaturas por lotes y swipe Android sin saltos al llegar al borde |
 | 🔎 Búsqueda | extracción de texto por página, snippets y navegación al resultado |
 | 🔍 Vista | pinza, doble toque y botones conservan el punto de lectura; la página ampliada se recorre de borde a borde |
 | 🕘 Continuidad | copia local de hasta ocho PDF de hasta 24 MiB, progreso reabrible y borrado explícito |
 | 💬 Compartir | hoja nativa Android; Windows copia el resumen al portapapeles sin transmitirlo |
-| 🧪 Calidad | 29 pruebas Node + 47 E2E Electron + 21 E2E Web + 21 E2E Android + tres jobs de CI; teléfono físico pendiente |
+| 🧪 Calidad | 29 pruebas Node + 47 E2E Electron + 21 E2E Web (una bloqueada en `v0.4.0` por el navegador) + 21 E2E Android + tres jobs de CI; teléfono físico pendiente |
 | 📦 Android | Gradle test + APK debug en CI; APK release firmado y auditado al etiquetar |
 | 🪟 Windows | instalador NSIS y portable generados en runner Windows |
 | 🌐 Web | landing y demo funcional separadas en GitHub Pages |
 | 🔒 Privacidad | cero permisos Android sensibles; Electron aislado; sin red de aplicación ni telemetría |
 
-Las notas verificables de la versión están en [`docs/releases/v0.3.3.md`](docs/releases/v0.3.3.md). La evidencia definitiva la aportan GitHub Actions y los hashes del release, no afirmaciones manuales.
+Las notas verificables de la versión están en [`docs/releases/v0.4.0.md`](docs/releases/v0.4.0.md). La evidencia definitiva la aportan GitHub Actions y los hashes del release, no afirmaciones manuales.
 
-La auditoría de publicación —commit/tag, jobs remotos, artefactos descargados, checksums, firma Android y límites no ejecutados— está en [`reports/release-evidence-v0.3.3.md`](reports/release-evidence-v0.3.3.md). La matriz PDF/funcional está en [`reports/pdf-functional-validation-2026-09-28.md`](reports/pdf-functional-validation-2026-09-28.md).
+La auditoría de publicación —commit/tag, jobs remotos, artefactos descargados, checksums, firma Android y límites no ejecutados— está en [`reports/release-evidence-v0.4.0.md`](reports/release-evidence-v0.4.0.md). La matriz PDF/funcional está en [`reports/pdf-functional-validation-2026-09-28.md`](reports/pdf-functional-validation-2026-09-28.md).
 
 La validación funcional inicial está en [`reports/functional-validation-2026-09-23.md`](reports/functional-validation-2026-09-23.md). La aplicación posterior de la suite preliminar —incluido el defecto de segunda apertura, su corrección y la repetición real— está en [`reports/preliminary-product-validation-2026-09-23.md`](reports/preliminary-product-validation-2026-09-23.md).
 
@@ -134,7 +134,7 @@ Todo cambio de versión motivado por una vulnerabilidad publicada queda registra
 | **Experiencia** | Navegación, tema, zoom táctil, miniaturas, búsqueda, historial y About | La barra inferior nunca invade el documento; el zoom no depende del número de páginas |
 | **Motor** | Decodificar, renderizar y extraer texto con PDF.js | El archivo original es de solo lectura y nunca se sobrescribe |
 | **Persistencia local** | Guardar preferencias, progreso y hasta ocho PDF recientes de hasta 24 MiB | Todo queda en el dispositivo y puede borrarse desde Historial |
-| **Android-first** | Recibir intents PDF, ofrecerse como lector predeterminado y abrir la hoja nativa de compartir | Kotlin queda limitado al puente del sistema; la lectura vive en el núcleo común |
+| **Android-first** | Recibir intents PDF, ofrecerse como lector predeterminado y abrir la hoja nativa de compartir | Java queda limitado al puente del sistema; la lectura vive en el núcleo común |
 | **Windows** | Ventana Electron, diálogo de archivos, asociación `.pdf` y acceso a configuración predeterminada | Renderer aislado, sin Node y dentro de sandbox |
 | **Entrega** | CI, Pages y release firmado por tag | `pnpm` + lockfile único, checks reproducibles y hashes SHA-256 publicados |
 

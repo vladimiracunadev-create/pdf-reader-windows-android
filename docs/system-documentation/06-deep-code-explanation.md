@@ -26,11 +26,11 @@ Antes de cambiar tamaño, `captureReadingAnchor` expresa el punto visible como p
 
 ## Gestos
 
-`startTouch` distingue dos dedos de uno. La pinza guarda distancia inicial, escala, origen visual y ancla. `moveTouch` aplica solo una transformación CSS temporal, lo que mantiene respuesta fluida. `endTouch` convierte la razón a zoom real, elimina la transformación y renderiza. Con un dedo, un desplazamiento horizontal suficiente cambia página; un doble toque alterna ampliación/ancho. Caso delicado: el swipe no consulta si el canvas está desplazado horizontalmente, por lo que requiere pruebas físicas de interferencia.
+`startTouch` distingue dos dedos de uno. La pinza guarda distancia inicial, escala, origen visual y ancla. `moveTouch` aplica solo una transformación CSS temporal, lo que mantiene respuesta fluida. `endTouch` convierte la razón a zoom real, elimina la transformación y renderiza. Con un dedo, un desplazamiento horizontal suficiente cambia página; un doble toque alterna ampliación/ancho. Con la página ampliada, `pageTurnFromSwipe` solo cambia de página cuando el gesto parte del borde; la interferencia en teléfono físico sigue sin probarse.
 
 ## Miniaturas y búsqueda
 
-`buildThumbnails` crea un botón por página y renderiza canvas solo para las primeras 120. Cada seis iteraciones cede un frame. Esto limita parcialmente el costo visual pero no virtualiza la lista completa.
+`buildThumbnails` renderiza miniaturas bajo demanda en ventanas de 60 páginas, con botones para el lote anterior y el siguiente.
 
 `pageText` extrae `textContent`, concatena cadenas y normaliza espacios; los resultados viven en `textCache` hasta cambiar de documento. `searchDocument` recorre todas las páginas secuencialmente y detecta una coincidencia por página. `buildSnippet` centra contexto; `highlightSnippet` escapa texto y consulta antes de insertar `<mark>` mediante `innerHTML`.
 
@@ -48,7 +48,7 @@ La identidad usa nombre, tamaño y `lastModified`; no es un hash criptográfico.
 
 ## Android
 
-`MainActivity` registra `PdfIntentPlugin` antes de `super.onCreate`. En un intent nuevo actualiza el intent actual y dispara `pdf-intent` en WebView.
+`MainActivity` registra `PdfIntentPlugin` antes de `super.onCreate`. En un intent nuevo actualiza el intent actual y dispara `pdf-intent` en WebView. También aplica como márgenes del WebView las barras del sistema, el recorte y el teclado, y consume esos insets.
 
 `getPendingPdf` acepta solo `ACTION_VIEW` con URI y descarta el PDF especial de configuración. Lee por `ContentResolver` en bloques de 8192 bytes, corta sobre 128 MiB, codifica Base64 y consume el intent cambiándolo a `ACTION_MAIN`. Esta serialización crea copias adicionales en memoria. `requestDefault` genera un PDF temporal en caché, lo comparte mediante `FileProvider` y deja a Android la elección.
 

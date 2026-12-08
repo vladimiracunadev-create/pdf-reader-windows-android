@@ -25,9 +25,9 @@ La aplicación recibe solamente el archivo que eliges. Lo dibuja en pantalla sin
 ## Componentes y tecnologías
 
 - HTML, CSS y JavaScript sin framework para la interfaz y orquestación.
-- Mozilla PDF.js `6.3.289` para decodificar, renderizar y extraer texto.
+- Mozilla PDF.js `6.5.438` para decodificar, renderizar y extraer texto.
 - IndexedDB para copias recientes; `localStorage` para tema y estado de lectura.
-- Electron `44.0.0` y electron-builder `26.15.3` para Windows.
+- Electron `44.12.1` y electron-builder `26.18.0` para Windows.
 - Capacitor `9.1.0`, `@capacitor/share` `9.0.2`, Java y Gradle para Android.
 - Node.js 24+ y pnpm 11.19.0 para scripts y dependencias.
 - GitHub Actions para CI, Pages y releases por tag.

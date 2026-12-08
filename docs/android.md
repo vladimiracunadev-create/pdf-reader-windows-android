@@ -8,7 +8,7 @@ Este documento define la cadena Android de PDF Reader `v0.4.0`. El artefacto pú
 |---|---|
 | Application ID | `cl.vladimiracunadev.pdfreader` |
 | Versión | `0.4.0` |
-| `versionCode` | `7` |
+| `versionCode` | `8` |
 | Android mínimo | 8.0 · API 26 |
 | Android objetivo | API 37 |
 | Permisos sensibles o con consentimiento | ninguno |
@@ -23,7 +23,7 @@ En la primera ejecución de cada versión, la app pregunta si se desea usar PDF 
 
 - Node.js 24+ y pnpm 11;
 - JDK 21;
-- Android SDK Platform 36;
+- Android SDK Platform 37;
 - Android SDK Build Tools 36.0.0.
 
 ## Proyecto nativo y recursos

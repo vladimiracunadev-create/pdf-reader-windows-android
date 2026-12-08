@@ -27,6 +27,7 @@ No existe API HTTP propia, backend, webhook ni autenticación remota. Las integr
 | `pdf:startup` | renderer -> main | ninguno | ruta inicial |
 | `pdf:open-default-apps` | renderer -> main | ninguno | resultado de `shell.openExternal` |
 | `pdf:external-open` | main -> renderer | ruta | evento callback |
+| `share:copy-text` | renderer -> main | texto de hasta 2000 caracteres | portapapeles o error |
 
 No se exponen `fs`, `shell` general ni IPC arbitrario. `setWindowOpenHandler` deniega ventanas creadas desde contenido.
 

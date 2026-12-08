@@ -5,6 +5,7 @@ src/                    Núcleo web del lector
   index.html            UI principal
   app.js                Controlador PDF/UX
   utils.js              Utilidades testeables
+  storage.js            Acceso defensivo a localStorage
   styles.css            UI responsive
   assets/               Recursos visuales
 desktop/                Shell Electron Windows

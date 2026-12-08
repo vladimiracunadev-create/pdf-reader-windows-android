@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [0.4.0] - sin publicar
+## [0.4.0] - 2026-12-08
 
 ### Changed
 - **Requiere Android 8.0 (API 26) o superior.** Capacitor 9 deja fuera Android 7.x; quien use 7.x se queda en `v0.3.4`.
