@@ -63,11 +63,11 @@ pnpm build:pages
 pnpm release:check
 ```
 
-`check` ejecuta 29 pruebas Node, verificadores del repositorio y documentación. `release:check` añade Pages; las suites E2E cubren Electron y la APK Android en ejecución.
+`check` ejecuta 29 pruebas Node, verificadores del repositorio, advisories del runtime y documentación. `release:check` añade Pages; las suites E2E cubren Web, Electron y la APK Android en ejecución.
 
 ## Producción y despliegue
 
-La aplicación no mantiene un servidor de producción. GitHub Pages publica contenido estático. Los binarios se construyen en Actions cuando se empuja un tag `v*`; el tag debe coincidir con la versión y existir `docs/releases/vX.Y.Z.md`.
+La aplicación no mantiene un servidor de producción. GitHub Pages publica contenido estático. Los binarios se construyen en Actions cuando se empuja un tag `v*`; el tag debe coincidir con la versión y existir `docs/releases/vX.Y.Z.md` y `reports/release-evidence-vX.Y.Z.md`.
 
 ## Regenerar esta documentación PDF
 

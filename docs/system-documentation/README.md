@@ -2,8 +2,8 @@
 
 **Sistema:** PDF Reader
 **Versión analizada:** `0.4.0` (release `v0.4.0` del 2026-12-08, evidencia en `reports/release-evidence-v0.4.0.md`)
-**Fecha de la revisión:** 2026-12-01
-**Estado:** validado contra código, configuración, pruebas y builds locales; los artefactos publicados se verificaron por hash y firma, no instalándolos
+**Fecha de la revisión:** 2026-12-08
+**Estado:** validado contra código, configuración, pruebas y builds locales; los artefactos publicados no se descargaron ni instalaron: la firma la verificó el workflow y los hashes son los informados por GitHub
 
 Esta carpeta explica el producto desde tres perspectivas: visión general para personas no técnicas, referencia para desarrollo y operación, y trazabilidad profunda desde una función de usuario hasta el código y sus pruebas. La fuente primaria es el repositorio; cuando una afirmación procede de una inferencia se identifica expresamente.
 

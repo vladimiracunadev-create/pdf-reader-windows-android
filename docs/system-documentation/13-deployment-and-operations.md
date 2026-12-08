@@ -26,7 +26,7 @@ CI cancela ejecuciones anteriores de la misma referencia. Web instala con lockfi
 
 ## Release
 
-1. actualizar marcadores actuales y notas `docs/releases/vX.Y.Z.md`;
+1. actualizar marcadores actuales y notas `docs/releases/vX.Y.Z.md` y evidencia `reports/release-evidence-vX.Y.Z.md`;
 2. ejecutar `pnpm release:check`;
 3. fusionar a `main` con checks verdes;
 4. crear y empujar tag exacto `vX.Y.Z`;

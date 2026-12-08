@@ -16,7 +16,7 @@ Los PDF, nombres y rutas son entradas no confiables. Los activos principales son
 | Android intents | acceso por URI concedida y FileProvider no exportado |
 | Android memoria | apertura externa limitada a 128 MiB |
 | Web | mixed content desactivado en Capacitor |
-| CSP | política local explícita compatible con PDF.js; `object-src` y `frame-src` bloqueados |
+| CSP | política local explícita compatible con PDF.js; `object-src 'none'`; los marcos caen en `default-src 'self'` y `frame-ancestors` no se aplica desde una etiqueta meta |
 | Búsqueda | contenido y consulta se escapan antes de `innerHTML` |
 | Persistencia | borrado por entrada o completo mediante UI |
 | CI | auditoría de permisos APK, dependencias de producción y advisories del runtime distribuido |

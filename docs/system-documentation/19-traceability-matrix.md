@@ -25,7 +25,7 @@
 
 ## Cobertura de requisitos
 
-Los 13 requisitos funcionales iniciales de `spec/spec.md` tienen implementación identificada. Las suites locales operan las interfaces Web, Electron y Android, pero CI todavía solo prueba contratos/builds y no ejecuta esos recorridos UI completos. Tampoco existe evidencia en teléfono físico. Los no objetivos (edición, firma/anotación, nube, cuentas y telemetría) permanecen fuera del código observado.
+Los 13 requisitos funcionales iniciales de `spec/spec.md` tienen implementación identificada, con una excepción parcial: el requisito 4 pide zoom al 100 % y el botón de porcentaje ajusta al ancho. Las suites locales operan las interfaces Web, Electron y Android, pero CI todavía solo prueba contratos/builds y no ejecuta esos recorridos UI completos. Tampoco existe evidencia en teléfono físico. Los no objetivos (edición, firma/anotación, nube, cuentas y telemetría) permanecen fuera del código observado.
 
 ## Navegación documental
 

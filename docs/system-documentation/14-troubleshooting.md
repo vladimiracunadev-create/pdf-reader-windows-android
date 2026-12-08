@@ -20,7 +20,7 @@
 | Build Windows falla | dist/dependencias/toolchain | salida electron-builder | `pnpm install`, `pnpm build:web`, reintentar |
 | SmartScreen alerta | EXE sin Authenticode | comprobar hash/release | verificar SHA-256; no desactivar protecciones globales |
 | Release Android falla al firmar | secrets ausentes/incorrectos | logs sin imprimir valores | corregir Secrets; nunca registrar credenciales |
-| Tag no coincide | versión/notas distintas | job `Version · tag contract` | crear nueva versión coherente; no reescribir tag público |
+| Tag no coincide | versión distinta, o faltan notas o evidencia | job `Version · tag contract` | crear nueva versión coherente; no reescribir tag público |
 | Pages despliega solo landing/app | `pages-dist` incompleto | revisar artifact | `pnpm build:pages` y workflow |
 
 ## Diagnóstico seguro

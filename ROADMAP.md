@@ -1,18 +1,15 @@
 # Roadmap
 
-## v0.1 · MVP
-Lectura, zoom, navegación, miniaturas, búsqueda, Android 8+ con APK firmado, Windows, landing + demo en Pages y CI.
+## Entregado (hasta v0.4.0)
+Lectura, zoom, navegación, miniaturas por lotes, búsqueda, historial local, Android 8+ con APK firmado, Windows, landing + demo en Pages y CI.
 
-## v0.2
+## Pendiente
 - bookmarks locales;
-- mejor virtualización de miniaturas;
+- virtualización de miniaturas;
 - diálogo para PDF con contraseña;
-- mejoras de accesibilidad y lectura por voz.
+- mejoras de accesibilidad y lectura por voz;
 - pruebas instrumentadas del selector y ciclo de vida Android;
-- AAB y evaluación de Play Store.
-
-## v0.3
-- firma de Windows;
+- AAB y evaluación de Play Store;
 - firma Authenticode de Windows;
 - evaluación de distribución en tiendas. La aplicación permanece sin telemetría.
 

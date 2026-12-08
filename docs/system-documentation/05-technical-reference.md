@@ -29,7 +29,7 @@
 | `effectiveScale` | `(page) -> Promise<number>` | Calcula ancho, página o zoom manual |
 | `renderPage` | `({anchor?}?) -> Promise<void>` | Renderiza canvas con DPR <= 2 y cancela tarea previa |
 | `goPage`, `zoom`, `setFit`, `rotate` | `(...) -> Promise<void>` | Cambian vista y solicitan render |
-| `buildThumbnails` | `() -> Promise<void>` | Genera miniaturas bajo demanda en ventanas de 60, con botones de lote anterior y siguiente |
+| `buildThumbnails` | `(startPage?) -> Promise<void>` | Genera miniaturas bajo demanda en ventanas de 60, con botones de lote anterior y siguiente |
 | `pageText`, `searchDocument` | `(page/query) -> Promise<...>` | Extrae/cacha texto y crea resultados escapados |
 | `toggleSidebar`, `toggleSearch`, `toggleFullscreen` | `() -> void/Promise` | Controla paneles y Fullscreen API |
 | `shareReading` | `(file?, page?, total?) -> Promise<void>` | Capacitor Share, portapapeles en Windows, `navigator.share` y por último WhatsApp Web |
@@ -42,7 +42,7 @@ Los handlers registrados al final conectan botones, teclado, resize, drag/drop, 
 
 ## Persistencia y utilidades
 
-`history-store.js` exporta `listHistory`, `getHistoryDocument`, `saveHistoryDocument`, `updateHistoryDocument`, `removeHistoryDocument` y `clearHistory`; todas abren/cerran la base y esperan la transacción. `requestResult`, `transactionDone` y `database` son internas.
+`history-store.js` exporta `listHistory`, `getHistoryDocument`, `saveHistoryDocument`, `updateHistoryDocument`, `removeHistoryDocument` y `clearHistory`; todas abren/cierran la base y esperan la transacción. `requestResult`, `transactionDone` y `database` son internas.
 
 `utils.js` exporta `clamp`, `readingAnchorDelta`, `formatBytes`, `documentKey`, `historyId`, `touchDistance`, `buildShareText`, `buildSnippet`, `escapeHtml`, `highlightSnippet`, `pageTurnFromSwipe` y `thumbnailPageRange`. Son funciones puras; `highlightSnippet` depende del escape previo para que el uso posterior de `innerHTML` no interprete contenido del PDF.
 
@@ -65,7 +65,7 @@ Los handlers registrados al final conectan botones, teclado, resize, drag/drop, 
 - `androidScheme`: `https`; `allowMixedContent`: `false`.
 - `appId/applicationId/namespace`: `cl.vladimiracunadev.pdfreader`.
 - Scripts de prerrequisitos terminan con código `2` cuando falta entrada/configuración; errores normales usan `1`.
-- No hay endpoints HTTP de negocio, eventos de dominio, variables de entorno de aplicación ni códigos de error públicos.
+- No hay endpoints HTTP de negocio, eventos de dominio, variables de entorno de usuario final (`PDF_READER_QA_PROFILE` es solo para QA) ni códigos de error públicos.
 
 ## Riesgos de modificación
 

@@ -47,7 +47,7 @@ Abre `src/index.html` para encontrar `openBtn`; en las últimas líneas de `app.
 
 ## Crear pruebas
 
-Las funciones puras usan `node:test` y `assert/strict`. Un cambio de UI debe añadir E2E cuando exista infraestructura; mientras tanto, sumar una prueba unitaria y extender `verify-repo` solo para invariantes estructurales. Los cambios Android deben ejecutar Gradle y, cuando sea posible, pruebas instrumentadas en emulador/dispositivo.
+Las funciones puras usan `node:test` y `assert/strict`. Un cambio de UI debe cubrirse en las suites E2E Web, Electron o Android (se ejecutan en local, no en CI), sumar pruebas unitarias y extender `verify-repo` solo para invariantes estructurales. Los cambios Android deben ejecutar Gradle y, cuando sea posible, pruebas instrumentadas en emulador/dispositivo.
 
 ## Primera tarea apropiada
 

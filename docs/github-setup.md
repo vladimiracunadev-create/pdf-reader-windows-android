@@ -5,7 +5,7 @@
 
 ## About
 **Description**
-> 📄 PDF Reader v0.4.0 — lector PDF Android-first, local y de solo lectura: acciones continuas, áreas seguras, miniaturas acotadas e historial reabrible. Android 8+, Windows y Web · cero cuentas, permisos sensibles y telemetría. APK firmado. 🔒
+> 📄 Lector de PDF local, Android-first y de solo lectura: zoom, búsqueda, miniaturas e historial reabrible · 🤖 Android 8+ · 🪟 Windows · 🌐 Web · 🔒 sin cuentas, permisos sensibles ni telemetría · APK firmado
 
 **Website**
 `https://vladimiracunadev-create.github.io/pdf-reader-windows-android/`
@@ -24,9 +24,9 @@ Settings → Pages → Build and deployment → **GitHub Actions**.
 
 La raíz publica la landing y `/app/` publica el lector web funcional.
 
-## Release actual
+## Publicar una versión
 Después de confirmar CI verde en `main`:
 ```bash
-git tag v0.4.0
-git push origin v0.4.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
