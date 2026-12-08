@@ -4,7 +4,7 @@
 Los PDF son contenido no confiable. Se renderizan con PDF.js dentro de una aplicación con privilegios limitados.
 
 ## Desktop
-Electron usa `contextIsolation: true`, `nodeIntegration: false` y `sandbox: true`. El renderer no recibe acceso general al sistema de archivos; el preload expone solo abrir/leer rutas PDF.
+Electron usa `contextIsolation: true`, `nodeIntegration: false` y `sandbox: true`. El renderer no recibe acceso general al sistema de archivos; el preload expone solo selección y lectura de PDF, ruta de inicio, aperturas externas, copia de texto al portapapeles y acceso a las aplicaciones predeterminadas.
 
 ## Android
 La selección usa el selector de archivos del sistema. El APK v0.4.0 no declara acceso amplio al almacenamiento ni `INTERNET`; solo conserva el permiso interno `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` generado por Android. CI abre los metadatos del APK ya compilado y falla si reaparece un permiso prohibido. `@capacitor/share` delega en la hoja del sistema sin añadir permiso de red a PDF Reader.

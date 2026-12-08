@@ -5,7 +5,7 @@ SemVer: `MAJOR.MINOR.PATCH`. Versión inicial `0.1.0`.
 
 ## Flujo
 1. `main` verde.
-2. Actualizar `CHANGELOG.md` y notas `docs/releases/vX.Y.Z.md`.
+2. Actualizar `CHANGELOG.md` y notas `docs/releases/vX.Y.Z.md`; crear `reports/release-evidence-vX.Y.Z.md`, que el workflow exige.
 3. Crear tag `vX.Y.Z`.
 4. Push del tag.
 5. `release.yml` compila Windows y un APK Android release.

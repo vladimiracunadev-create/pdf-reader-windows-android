@@ -20,14 +20,14 @@ En Android puedes deslizar horizontalmente para avanzar o retroceder. Si amplias
 - Un doble toque alterna entre ampliar y ajustar al ancho. La app conserva bajo los dedos o el toque la zona que estabas leyendo.
 - Cuando el PDF ampliado sea más ancho que la pantalla, deslízalo horizontalmente: los bordes izquierdo y derecho permanecen accesibles. La primera ampliación muestra una indicación breve.
 - El indicador central del control móvil muestra página y escala; al tocarlo vuelve a ajustar al ancho.
-- **Ancho**: adapta el documento al ancho disponible.
-- **Página**: intenta mostrar la página completa.
+- **Ancho**: adapta el documento al ancho disponible (pantallas de más de 900 px).
+- **Página**: intenta mostrar la página completa (pantallas de más de 900 px).
 
 ## Buscar
 Pulsa `⌕` o `Ctrl+F`. La búsqueda indica las páginas que contienen la palabra/frase y permite saltar a ellas.
 
 ## Rotar y pantalla completa
-`↻` rota 90°. `⛶` activa pantalla completa.
+`↻` rota 90°. `⛶` activa pantalla completa (pantallas de más de 900 px). En pantallas muy estrechas (370 px o menos) también se oculta rotar.
 
 ## Modo oscuro
 El botón de luna cambia el color de la interfaz. Está en la cabecera y no cubre los controles inferiores. La página PDF mantiene sus colores originales para no alterar visualmente el documento.
@@ -38,7 +38,7 @@ La pestaña **Historial** conserva hasta ocho PDF recientes de hasta 24 MiB dent
 Si un PDF supera 24 MiB o el dispositivo no tiene cuota suficiente para copiarlo, la lectura sigue funcionando y la app avisa que no podrá reabrirlo desde el historial.
 
 ## Compartir hacia WhatsApp
-Con un PDF abierto, pulsa **Compartir** en la navegación inferior. Android abre su hoja nativa: elige WhatsApp y luego la conversación. Se comparte un mensaje con el nombre del documento, página actual y enlace del proyecto; el PDF no se adjunta ni se envía automáticamente.
+Con un PDF abierto, pulsa **Compartir** en la navegación inferior. Android abre su hoja nativa: elige WhatsApp y luego la conversación. Se comparte un mensaje con el nombre del documento, página actual y enlace del proyecto; el PDF no se adjunta ni se envía automáticamente. En Windows, el botón de compartir copia ese resumen al portapapeles.
 
 ## About
 La pestaña **About** muestra versión, autor, licencia, filosofía de producto, privacidad y enlaces verificables al repositorio y último release.

@@ -81,7 +81,7 @@
     <path d="M394 542 V559 C394 570 430 570 430 559 V542" fill="#0f766e"/>
     <ellipse cx="412" cy="559" rx="18" ry="8" fill="#115e59"/>
     <text x="444" y="545" class="label">Persistencia local</text>
-    <text x="444" y="568" class="body">IndexedDB: 8 recientes · tema y progreso</text>
+    <text x="444" y="568" class="body">IndexedDB: recientes · localStorage: tema</text>
   </g>
 
   <path d="M844 375 H900" class="flow"/>

@@ -29,7 +29,7 @@ PDF Reader comparte el mismo motor y la misma experiencia en las tres plataforma
 | `src/history-store.js` | Encapsula IndexedDB y limita el historial | Bytes, nombre y progreso de hasta ocho PDF de hasta 24 MiB |
 | `src/utils.js` | Funciones puras testeables | Cálculos de zoom, páginas y gestos |
 | `PdfIntentPlugin.java` | Traduce un intent Android en una carga explícita | URI autorizada y bytes del PDF |
-| `desktop/preload.cjs` | Expone IPC mínimo al renderer aislado | Apertura de archivo y preferencias del sistema |
+| `desktop/preload.cjs` | Expone IPC mínimo al renderer aislado | Apertura de archivo, portapapeles y preferencias del sistema |
 | `.github/workflows/` | Verifica y distribuye cada superficie | APK firmado, instaladores, Pages y SHA-256 |
 
 ## Estado local

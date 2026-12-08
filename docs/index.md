@@ -4,6 +4,7 @@
 - [Especificación](../spec/spec.md)
 - [Arquitectura](architecture.md)
 - [Auditoría técnica](technical-audit.md)
+- [Documentación integral del sistema](system-documentation/README.md)
 - [Manual de usuario](user-guide.md)
 - [Android: build, firma e instalación](android.md)
 - [Accesibilidad y UX](ux-accessibility.md)

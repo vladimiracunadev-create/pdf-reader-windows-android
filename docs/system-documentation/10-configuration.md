@@ -25,6 +25,8 @@
 | `ANDROID_KEYSTORE_PASSWORD` | GitHub Release | Sí | contraseña de almacén |
 | `ANDROID_KEY_ALIAS` | GitHub Release | Sí | alias de firma |
 | `ANDROID_KEY_PASSWORD` | GitHub Release | Sí | contraseña de clave |
+| `PDF_READER_QA_PROFILE` | escritorio, solo QA | No | perfil aislado de Electron para E2E |
+| `ADB_PATH` / `PDF_READER_ANDROID_CDP_PORT` | E2E Android | No | ruta de `adb` y puerto de depuración |
 | `CI` | runners/no TTY | Condicional | comportamiento no interactivo de pnpm |
 
 No hay `.env`, feature flags remotos ni secretos de runtime. Los secretos anteriores no deben copiarse a archivos, argumentos de shell ni logs.
@@ -35,7 +37,7 @@ No hay `.env`, feature flags remotos ni secretos de runtime. Los secretos anteri
 - **Pages:** `pages-dist/` contiene landing en raíz y app en `/app/`.
 - **Electron:** carga `dist/index.html`; packaging incluye `dist`, `desktop` y manifest.
 - **Android:** Capacitor copia `dist` a assets generados; `patch-android` aplica contrato.
-- **Release:** el tag `vX.Y.Z` debe coincidir con `package.json` y notas.
+- **Release:** el tag `vX.Y.Z` debe coincidir con `package.json` y notas, y existir `reports/release-evidence-vX.Y.Z.md`.
 
 ## Configuración de seguridad
 

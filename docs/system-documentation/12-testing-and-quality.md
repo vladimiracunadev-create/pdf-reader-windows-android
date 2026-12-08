@@ -73,7 +73,7 @@ El primer intento sin `CI=true` no ejecutó tests porque pnpm no podía confirma
 
 ## Análisis estático y formato
 
-No se identificaron ESLint, Prettier, TypeScript, cobertura, SAST ni escáner de secretos dedicados. Node interpreta ESM/CJS durante tests/build. Los workflows ejecutan `pnpm audit --prod --audit-level high`; Dependabot revisa npm y Actions semanalmente.
+No se identificaron ESLint, Prettier, TypeScript, cobertura, SAST ni escáner de secretos dedicados. Node interpreta ESM/CJS durante tests/build. El workflow de CI ejecuta `pnpm audit --prod --audit-level high`; Dependabot revisa npm y Actions semanalmente.
 
 ## Criterios de aceptación
 

@@ -46,7 +46,7 @@ El PDF se procesa localmente con Mozilla PDF.js. No existe backend, cuenta, publ
 | Compartir | Hoja nativa del sistema; la aplicación elegida recibe solo nombre/progreso, nunca el PDF |
 | Lector predeterminado | Pregunta una vez por versión y guía a elegir **PDF Reader → Siempre** |
 | Integridad | `SHA256SUMS.txt` publicado junto a cada release |
-| Verificación CI | paquete, `versionCode`, `versionName`, permisos, firma y PDF.js dentro del APK |
+| Verificación automática | CI: paquete, `versionCode`, `versionName` y permisos; el workflow de release añade firma y PDF.js dentro del APK |
 
 ### Instalar el APK
 
@@ -77,7 +77,7 @@ La clave de firma es la misma usada desde `v0.1.0`, por lo que `v0.4.0` puede in
 
 Las notas verificables de la versión están en [`docs/releases/v0.4.0.md`](docs/releases/v0.4.0.md). La evidencia definitiva la aportan GitHub Actions y los hashes del release, no afirmaciones manuales.
 
-La auditoría de publicación —commit/tag, jobs remotos, artefactos descargados, checksums, firma Android y límites no ejecutados— está en [`reports/release-evidence-v0.4.0.md`](reports/release-evidence-v0.4.0.md). La matriz PDF/funcional está en [`reports/pdf-functional-validation-2026-09-28.md`](reports/pdf-functional-validation-2026-09-28.md).
+La auditoría de publicación —tag y commit, workflow de release, hashes informados por GitHub, firma Android y límites no ejecutados— está en [`reports/release-evidence-v0.4.0.md`](reports/release-evidence-v0.4.0.md). La matriz PDF/funcional histórica (v0.3.x) está en [`reports/pdf-functional-validation-2026-09-28.md`](reports/pdf-functional-validation-2026-09-28.md).
 
 La validación funcional inicial está en [`reports/functional-validation-2026-09-23.md`](reports/functional-validation-2026-09-23.md). La aplicación posterior de la suite preliminar —incluido el defecto de segunda apertura, su corrección y la repetición real— está en [`reports/preliminary-product-validation-2026-09-23.md`](reports/preliminary-product-validation-2026-09-23.md).
 

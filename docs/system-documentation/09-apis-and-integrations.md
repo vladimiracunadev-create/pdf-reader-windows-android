@@ -50,7 +50,7 @@ Crea `cache/default-reader/elegir-pdf-reader.pdf`, lo expone mediante FileProvid
 - Releases aloja APK/EXE/checksums.
 - Dependabot abre PR semanales para npm y Actions.
 
-No se identifican límites/reintentos de proveedores codificados. Los workflows usan permisos mínimos por trabajo: lectura de contenido; Pages necesita `pages:write`/`id-token:write`; Release necesita `contents:write`.
+No se identifican límites/reintentos de proveedores codificados. Los workflows usan permisos declarados por workflow: CI solo lectura; Pages necesita `pages:write`/`id-token:write`; Release concede `contents:write` a todos sus jobs.
 
 ## Formatos e integridad
 

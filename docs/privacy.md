@@ -25,7 +25,7 @@ La demo de GitHub Pages ejecuta el mismo lector dentro del navegador. GitHub pue
 
 ## Windows
 
-Electron limita el renderer mediante sandbox, aislamiento de contexto y ausencia de Node. El proceso principal solo expone operaciones de selección y lectura de archivos `.pdf`.
+Electron limita el renderer mediante sandbox, aislamiento de contexto y ausencia de Node. El proceso principal solo expone selección y lectura de PDF, ruta de inicio, aperturas externas, copia de texto al portapapeles y acceso a las aplicaciones predeterminadas.
 
 ## Eliminación local
 

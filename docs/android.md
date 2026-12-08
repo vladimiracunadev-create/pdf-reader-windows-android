@@ -89,7 +89,7 @@ Las contraseñas se envían por entrada estándar con `gh secret set`; no deben 
 
 Al publicar el tag `v0.4.0`, `.github/workflows/release.yml`:
 
-1. comprueba que tag, `package.json` y notas coincidan;
+1. comprueba que tag, `package.json` y notas coincidan, y que exista el informe de evidencia;
 2. ejecuta pruebas y genera el proyecto web;
 3. compila `app-release-unsigned.apk`;
 4. alinea el archivo con `zipalign`;
@@ -115,7 +115,7 @@ La salida de `aapt2` debe declarar:
 package: name='cl.vladimiracunadev.pdfreader' versionCode='8' versionName='0.4.0'
 ```
 
-No debe aparecer ningún `uses-permission`.
+El único `uses-permission` admisible es el interno `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
 
 ## Instalar y probar
 

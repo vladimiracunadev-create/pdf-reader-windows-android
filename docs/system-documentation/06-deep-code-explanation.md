@@ -7,12 +7,12 @@
 `loadPdfData` es el flujo central:
 
 1. limpia el error y cambia a Lector;
-2. destruye el `PDFDocumentProxy` previo, vacía caché/resultados y normaliza bytes a `Uint8Array`;
+2. normaliza bytes a `Uint8Array` y carga el documento nuevo; solo si carga bien destruye el `PDFDocumentProxy` previo y vacía caché/resultados;
 3. configura PDF.js con worker, CMaps, fuentes y WASM locales;
 4. espera el documento y crea metadatos/identidad;
 5. restaura página, zoom, ajuste y rotación dentro de rangos permitidos;
 6. intenta guardar una copia en IndexedDB; si falla, avisa pero continúa;
-7. renderiza la página actual y lanza miniaturas en segundo plano cooperativo.
+7. renderiza la página actual; las miniaturas se construyen al abrir su panel.
 
 Precondición: bytes disponibles en memoria. Poscondición exitosa: `state.doc` activo y canvas visible. Efectos secundarios: DOM, memoria, `localStorage` e IndexedDB. Un PDF de gran tamaño implica al menos una copia de bytes para el archivo de historial.
 
@@ -42,7 +42,7 @@ La identidad usa nombre, tamaño y `lastModified`; no es un hash criptográfico.
 
 ## Electron
 
-`main.cjs` solicita single-instance lock, detecta un argumento `.pdf`, crea una ventana aislada y deniega nuevas ventanas. `readPdf` valida solo extensión, obtiene metadatos y lee todo el archivo. Los handlers IPC exponen selección, lectura por ruta, inicio y configuración predeterminada. `preload.cjs` es la frontera: el renderer no obtiene `ipcRenderer` general.
+`main.cjs` solicita single-instance lock, detecta un argumento `.pdf`, crea una ventana aislada y deniega nuevas ventanas. `readPdf` valida solo extensión, obtiene metadatos y lee todo el archivo. Los handlers IPC exponen selección, lectura por ruta, inicio, copia al portapapeles y configuración predeterminada. `preload.cjs` es la frontera: el renderer no obtiene `ipcRenderer` general.
 
 `open-file` y `second-instance` envían la ruta al renderer. Inferencia basada en el código: el argumento inicial se localiza desde `process.argv[1...]`; opciones que terminen en `.pdf` podrían confundirse con rutas, aunque la lectura posterior fallaría de forma segura.
 
