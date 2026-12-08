@@ -4,7 +4,7 @@
 
 | Ámbito | Requisito |
 |---|---|
-| Todos | Git, Node.js 22 o superior, pnpm 11 |
+| Todos | Git, Node.js 24 o superior, pnpm 11 |
 | Windows | Windows 10/11 para empaquetar y probar Electron |
 | Android | JDK 21, Android SDK Platform 36 y Build Tools 36.0.0 |
 | PDF de documentación | Python con ReportLab y Poppler para render/QA |
@@ -83,7 +83,7 @@ El script toma los 20 Markdown de `docs/system-documentation/` y reemplaza sus e
 
 - **Falta PDF.js:** ejecutar `pnpm install --frozen-lockfile`.
 - **`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`:** en CI definir `CI=true`; no borrar lockfiles.
-- **SDK Android no encontrado:** configurar `ANDROID_HOME`/`ANDROID_SDK_ROOT` e instalar API 36.
+- **SDK Android no encontrado:** configurar `ANDROID_HOME`/`ANDROID_SDK_ROOT` e instalar API 37.
 - **Desincronización Android:** ejecutar `pnpm android:sync` y revisar `git diff -- android`.
 - **Puerto ocupado:** definir otro `PORT` antes de `pnpm start:web`.
 - **PDF cifrado:** el producto aún no solicita contraseñas.

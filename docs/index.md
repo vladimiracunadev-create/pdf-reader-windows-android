@@ -21,6 +21,8 @@
 - [Política de privacidad](privacy.md)
 - [AI policy](ai-policy.md)
 - [ADR 0001](adr/0001-cross-platform-shells.md)
+- [Notas y verificación v0.4.0](releases/v0.4.0.md)
+- [Evidencia de v0.4.0](../reports/release-evidence-v0.4.0.md)
 - [Notas y verificación v0.3.4](releases/v0.3.4.md)
 - [Evidencia de release v0.3.4](../reports/release-evidence-v0.3.4.md)
 - [Notas y verificación v0.3.3](releases/v0.3.3.md)

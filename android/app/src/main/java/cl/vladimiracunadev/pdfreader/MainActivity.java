@@ -21,22 +21,24 @@ public class MainActivity extends BridgeActivity {
     }
 
     /**
-     * Android 16 fuerza edge-to-edge. El WebView debe quedar dentro de las barras
-     * del sistema incluso cuando su versión aún no propaga esos insets a CSS.
+     * Android 16 fuerza edge-to-edge. El WebView queda dentro de las barras del
+     * sistema (y sobre el teclado) y los insets se consumen aquí, para que CSS
+     * no vuelva a sumarlos con env(safe-area-inset-*).
      */
     private void applySafeAreaToWebView() {
         final View webView = bridge.getWebView();
-        final View decorView = getWindow().getDecorView();
-        ViewCompat.setOnApplyWindowInsetsListener(decorView, (view, windowInsets) -> {
-            final Insets safe = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
-            );
+        final View container = (View) webView.getParent();
+        final int handled = WindowInsetsCompat.Type.systemBars()
+            | WindowInsetsCompat.Type.displayCutout()
+            | WindowInsetsCompat.Type.ime();
+        ViewCompat.setOnApplyWindowInsetsListener(container, (view, windowInsets) -> {
+            final Insets safe = windowInsets.getInsets(handled);
             final ViewGroup.MarginLayoutParams layout = (ViewGroup.MarginLayoutParams) webView.getLayoutParams();
             layout.setMargins(safe.left, safe.top, safe.right, safe.bottom);
             webView.setLayoutParams(layout);
-            return windowInsets;
+            return new WindowInsetsCompat.Builder(windowInsets).setInsets(handled, Insets.NONE).build();
         });
-        ViewCompat.requestApplyInsets(decorView);
+        ViewCompat.requestApplyInsets(container);
     }
 
     @Override

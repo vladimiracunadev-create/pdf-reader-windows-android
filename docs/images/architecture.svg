@@ -91,7 +91,7 @@
     <rect x="928" y="229" width="44" height="44" rx="12" fill="#22c55e"/>
     <path d="M940 244 H960 V265 H940 Z M944 238 L947 233 M956 238 L959 233" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
     <text x="990" y="247" class="eyebrow" fill="#86efac">PLATAFORMA PRINCIPAL</text>
-    <text x="990" y="274" class="label">Android 7+</text>
+    <text x="990" y="274" class="label">Android 8+</text>
     <text x="928" y="303" class="body">Capacitor + Kotlin · ACTION_VIEW · Share</text>
 
     <rect x="904" y="351" width="304" height="104" rx="18" fill="#172b45" stroke="#38bdf8"/>

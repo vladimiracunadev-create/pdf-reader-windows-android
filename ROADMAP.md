@@ -1,7 +1,7 @@
 # Roadmap
 
 ## v0.1 · MVP
-Lectura, zoom, navegación, miniaturas, búsqueda, Android 7+ con APK firmado, Windows, landing + demo en Pages y CI.
+Lectura, zoom, navegación, miniaturas, búsqueda, Android 8+ con APK firmado, Windows, landing + demo en Pages y CI.
 
 ## v0.2
 - bookmarks locales;

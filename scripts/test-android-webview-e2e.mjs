@@ -51,12 +51,13 @@ await evaluate(`mPage.click()`);await waitFor(`viewStatus.textContent.startsWith
 const doubleTapStart=await evaluate(`mPage.textContent`);
 const doubleTapPoint=await evaluate(`(()=>{const c=pdfCanvas.getBoundingClientRect(),v=viewer.getBoundingClientRect();return{x:Math.max(v.left+20,Math.min(v.right-20,c.left+c.width/2)),y:Math.max(v.top+20,Math.min(v.bottom-20,c.top+Math.min(c.height/2,180)))}})()`);
 const webViewBounds=JSON.parse(target.description);const cssViewport=await evaluate(`({width:innerWidth,height:innerHeight})`);
-async function tapViewer(point){const physicalX=Math.round(point.x*webViewBounds.width/cssViewport.width);const physicalY=Math.round(webViewBounds.screenY+point.y*webViewBounds.height/cssViewport.height);runAdb('shell','input','tap',String(physicalX),String(physicalY));}
-await tapViewer(doubleTapPoint);await new Promise(resolve=>setTimeout(resolve,110));await tapViewer(doubleTapPoint);
+async function doubleTapViewer(point){const physicalX=Math.round(point.x*webViewBounds.width/cssViewport.width);const physicalY=Math.round(webViewBounds.screenY+point.y*webViewBounds.height/cssViewport.height);// Un solo proceso adb: dos llamadas separadas superan la ventana de 320 ms de la app.
+  const tap=`input tap ${physicalX} ${physicalY}`;runAdb('shell',`${tap} & sleep 0.1; ${tap}; wait`);}
+await doubleTapViewer(doubleTapPoint);
 await waitFor(`viewStatus.textContent.startsWith('Zoom manual')&&mPage.textContent!==${JSON.stringify(doubleTapStart)}`);
 const doubleTapZoom=await evaluate(`mPage.textContent`);
 await new Promise(resolve=>setTimeout(resolve,500));
-await tapViewer(doubleTapPoint);await new Promise(resolve=>setTimeout(resolve,110));await tapViewer(doubleTapPoint);
+await doubleTapViewer(doubleTapPoint);
 await waitFor(`viewStatus.textContent.startsWith('Ajustado al ancho')`);
 await check('AND-TOUCH-003','Doble toque','Doble toque para ampliar y repetir para volver al ancho','Alterna zoom manual y ajuste al ancho sin perder el documento',async()=>{const value=await evaluate(`({before:${JSON.stringify(doubleTapStart)},zoomed:${JSON.stringify(doubleTapZoom)},after:mPage.textContent,view:viewStatus.textContent,page:Number(pageInput.value),canvas:pdfCanvas.width})`);return{pass:value.zoomed!==value.before&&value.view.startsWith('Ajustado al ancho')&&value.canvas>0,detail:value}});
 

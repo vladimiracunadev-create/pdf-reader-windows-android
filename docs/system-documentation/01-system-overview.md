@@ -2,7 +2,7 @@
 
 ## Qué es y qué problema resuelve
 
-PDF Reader es un lector local y de solo lectura para Android 7+, Windows y navegador. Reduce el uso a abrir, leer, navegar y buscar, evitando herramientas de edición que podrían modificar accidentalmente el original. No tiene backend, cuentas, publicidad ni telemetría.
+PDF Reader es un lector local y de solo lectura para Android 8+, Windows y navegador. Reduce el uso a abrir, leer, navegar y buscar, evitando herramientas de edición que podrían modificar accidentalmente el original. No tiene backend, cuentas, publicidad ni telemetría.
 
 Está dirigido principalmente a personas que quieren una interfaz sencilla en móvil o escritorio. Los casos de uso comprobados son: abrir un PDF local; navegar por página, miniatura o gesto; ajustar zoom y rotación; buscar texto; reanudar hasta ocho lecturas recientes; compartir nombre y progreso; y elegir la aplicación como lector `.pdf` predeterminado.
 
@@ -28,8 +28,8 @@ La aplicación recibe solamente el archivo que eliges. Lo dibuja en pantalla sin
 - Mozilla PDF.js `6.3.289` para decodificar, renderizar y extraer texto.
 - IndexedDB para copias recientes; `localStorage` para tema y estado de lectura.
 - Electron `44.0.0` y electron-builder `26.15.3` para Windows.
-- Capacitor `8.5.0`, `@capacitor/share` `8.0.1`, Java y Gradle para Android.
-- Node.js 22+ y pnpm 11.19.0 para scripts y dependencias.
+- Capacitor `9.1.0`, `@capacitor/share` `9.0.2`, Java y Gradle para Android.
+- Node.js 24+ y pnpm 11.19.0 para scripts y dependencias.
 - GitHub Actions para CI, Pages y releases por tag.
 
 ## Flujo general
@@ -52,4 +52,4 @@ El adaptador entrega bytes autorizados al núcleo; PDF.js construye el documento
 
 No edita, firma, anota, aplica OCR ni sincroniza PDF. Los documentos protegidos con contraseña no tienen diálogo dedicado. Cada PDF se carga completo en memoria y la persistencia depende de la cuota del dispositivo. Windows no tiene firma Authenticode; Android se distribuye como APK firmado desde GitHub Releases, no desde Play Store.
 
-El estado `0.3.4` incorpora 29 pruebas Node, 47 E2E Electron, 21 E2E Web localhost, 21 E2E sobre APK Android debug instalada y un corpus de 16 PDF. La validación física Android sigue declarada como no ejecutada. `0.3.4` solo sube dependencias, así que las suites E2E, el Portable, el Setup instalado y el APK firmado auditados tras el tag siguen siendo los de `v0.3.3`; no se reejecutaron sobre artefactos `0.3.4`.
+El estado `0.4.0` migra a Capacitor 9. Sobre builds locales se ejecutaron las pruebas Node, las E2E Electron, Web localhost y Android (APK debug en emulador); el detalle y los límites están en `reports/release-evidence-v0.4.0.md`. La validación física Android sigue declarada como no ejecutada.
