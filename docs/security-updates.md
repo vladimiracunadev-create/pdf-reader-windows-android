@@ -55,6 +55,8 @@ Estas subidas se registran como mantenimiento porque OSV.dev no reporta advisori
 | `electron` | 44.10.1 → 44.10.2 | 2026-11-10 |
 | `@capacitor/assets` | 3.0.5 → 4.0.0 | 2026-11-10 |
 
+Del 2026-12-08, también mantenimiento (`pnpm verify:runtime` sin advisories): Capacitor `core`/`android`/`cli` 8.6.2 → 9.1.0, `@capacitor/share` 8.0.3 → 9.0.2 y `electron` 44.11.6 → 44.12.1.
+
 ## Alcance de la auditoría automática
 
 `pnpm audit --prod --audit-level high` forma parte del gate de CI y cubre el árbol de producción: `@capacitor/core`, `@capacitor/share` y `pdfjs-dist`.

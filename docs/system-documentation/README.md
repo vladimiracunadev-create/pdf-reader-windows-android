@@ -1,9 +1,9 @@
 # Documentación integral de PDF Reader
 
 **Sistema:** PDF Reader
-**Versión analizada:** `0.3.4` (todavía sin tag; el último release publicado es `v0.3.3` del 2026-09-29, con evidencia en `reports/release-evidence-v0.3.3.md`)
+**Versión analizada:** `0.4.0` (todavía sin tag; el último release publicado es `v0.3.4`, con evidencia en `reports/release-evidence-v0.3.4.md`)
 **Fecha de la revisión:** 2026-12-01
-**Estado:** validado contra código, configuración, pruebas y builds locales; la evidencia de artefactos descargados e instalados corresponde al release `v0.3.3`, porque `0.3.4` solo sube dependencias y no cambia código de producto
+**Estado:** validado contra código, configuración, pruebas y builds locales; no hay todavía artefactos `0.4.0` publicados
 
 Esta carpeta explica el producto desde tres perspectivas: visión general para personas no técnicas, referencia para desarrollo y operación, y trazabilidad profunda desde una función de usuario hasta el código y sus pruebas. La fuente primaria es el repositorio; cuando una afirmación procede de una inferencia se identifica expresamente.
 

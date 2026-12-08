@@ -19,7 +19,7 @@ pnpm build:pages
 pnpm start:web
 ```
 
-Requisitos: Node 22+, pnpm 11; para Android, JDK 21 y SDK/Build Tools 36. Usa solo pnpm y no agregues otro lockfile.
+Requisitos: Node 24+, pnpm 11; para Android, JDK 21 y SDK 37 y Build Tools 36. Usa solo pnpm y no agregues otro lockfile.
 
 ## Seguir un flujo completo
 

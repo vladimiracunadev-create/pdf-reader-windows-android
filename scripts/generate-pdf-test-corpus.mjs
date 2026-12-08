@@ -42,9 +42,9 @@ await writeFile(htmlPath, `<!doctype html><meta charset="utf-8"><title>Browser P
 <h1>PDF generado desde navegador</h1><div class="card"><p>BROWSER-PRINT-SEARCHABLE</p><p>Chromium imprime este HTML local mediante su flujo real de Print to PDF.</p><a href="https://example.com/browser-pdf">Enlace externo</a></div>`, 'utf8');
 const browserPdf = path.join(out, '15-browser-generated.pdf');
 await run(edge, ['--headless', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${browserPdf}`, pathToFileURL(htmlPath).href]);
-for (let attempt = 0; attempt < 100; attempt++) {
+for (let attempt = 0; attempt < 600; attempt++) {
   try { await access(browserPdf); break; } catch {
-    if (attempt === 99) throw new Error('Edge terminó sin producir el PDF de navegador');
+    if (attempt === 599) throw new Error('Edge terminó sin producir el PDF de navegador');
     await new Promise(resolve => setTimeout(resolve, 100));
   }
 }

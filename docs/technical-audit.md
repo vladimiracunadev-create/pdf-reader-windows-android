@@ -1,4 +1,4 @@
-# Technical Audit · v0.3.4
+# Technical Audit · v0.4.0
 
 ## Superficie
 El renderer carece de acceso Node directo. Electron opera con aislamiento de contexto y sandbox. La lectura desktop se expone mediante IPC limitado a archivos `.pdf`.
@@ -8,15 +8,15 @@ El PDF se mantiene en memoria para render y, hasta 24 MiB, puede persistirse en 
 
 ## Dependencias fijadas
 - PDF.js `6.5.438`
-- Electron `44.11.6`
-- Capacitor `8.6.2`
-- Capacitor Share `8.0.3`
+- Electron `44.12.1`
+- Capacitor `9.1.0`
+- Capacitor Share `9.0.2`
 - electron-builder `26.18.0`
 
 ## Riesgos conocidos
 - consumo de memoria con PDF de gran tamaño;
 - cuota local variable incluso dentro del límite preventivo de 24 MiB por PDF guardado;
-- binarios Windows sin firma Authenticode en v0.3.4;
+- binarios Windows sin firma Authenticode en v0.4.0;
 - ausencia de pruebas instrumentadas sobre un dispositivo físico en el gate local;
 - PDFs cifrados con contraseña sin diálogo dedicado en el MVP.
 

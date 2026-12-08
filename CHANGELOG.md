@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.4.0] - sin publicar
+
+### Changed
+- **Requiere Android 8.0 (API 26) o superior.** Capacitor 9 deja fuera Android 7.x; quien use 7.x se queda en `v0.3.4`.
+- Capacitor sube a `9.1.0` (`core`, `android`, `cli`) y `@capacitor/share` a `9.0.2`, con Android Gradle Plugin 9.4.1, Gradle 9.8.2 y compile/target SDK 37. R8 sigue desactivado en release.
+- El proyecto requiere Node.js 24 o superior, también en CI.
+- `electron` sube a `44.12.1`.
+
+### Fixed
+- Android: el margen inferior del sistema se aplicaba dos veces y dejaba una franja vacía bajo la navegación. Los insets se consumen ahora en un solo lugar y el contenido queda sobre el teclado.
+- QA: el caso Web de pantalla completa ya no puede dar PASS sin haber entrado; si el navegador rechaza la API se informa como BLOCKED. Los harness avisan de puertos ocupados, el doble toque Android deja de depender de la latencia de `adb` y el generador del corpus espera a Edge en arranque frío.
+
 ## [0.3.4] - 2026-12-01
 
 ### Security

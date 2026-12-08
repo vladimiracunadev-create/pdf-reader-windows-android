@@ -1,6 +1,7 @@
 /** Black-box-ish Electron QA through Chromium DevTools Protocol, with no extra framework. */
 import { spawn } from 'node:child_process';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:net';
 import path from 'node:path';
 import process from 'node:process';
 import electron from 'electron';
@@ -17,6 +18,12 @@ await mkdir(evidence, { recursive: true });
 const qaProfile = path.join(evidence, 'profile');
 
 const firstPdf = path.join(corpus, '02-multipage-text-images.pdf');
+// Un puerto CDP ocupado por otro programa se manifestaba como un timeout opaco.
+await new Promise((resolve, reject) => {
+  const probe = createServer();
+  probe.once('error', () => reject(new Error(`El puerto CDP ${port} está ocupado. Define PDF_READER_CDP_PORT con un puerto libre.`)));
+  probe.listen(port, '127.0.0.1', () => probe.close(resolve));
+});
 const appOutput = [];
 const app = spawn(executable, [`--remote-debugging-port=${port}`, ...appArguments, firstPdf], {
   cwd: root,

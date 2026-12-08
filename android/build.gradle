@@ -7,8 +7,8 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.0'
-        classpath 'com.google.gms:google-services:4.4.4'
+        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'com.google.gms:google-services:4.5.0'
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
@@ -21,17 +21,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-    }
-
-    // Cordova 14 still requests Kotlin's legacy 1.6 jdk7/jdk8 artifacts,
-    // while current AndroidX Test resolves kotlin-stdlib 1.8.22. Apply the
-    // same version to every module, including generated Capacitor modules.
-    configurations.configureEach {
-        resolutionStrategy.force(
-            'org.jetbrains.kotlin:kotlin-stdlib:1.8.22',
-            'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22',
-            'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
-        )
     }
 }
 
