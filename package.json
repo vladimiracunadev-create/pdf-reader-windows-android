@@ -43,14 +43,14 @@
     "release:check": "pnpm check && pnpm build:pages"
   },
   "dependencies": {
-    "@capacitor/core": "8.6.2",
-    "@capacitor/share": "8.0.3",
+    "@capacitor/core": "9.1.0",
+    "@capacitor/share": "9.0.2",
     "pdfjs-dist": "6.5.438"
   },
   "devDependencies": {
-    "@capacitor/android": "8.6.2",
+    "@capacitor/android": "9.1.0",
     "@capacitor/assets": "4.0.0",
-    "@capacitor/cli": "8.6.2",
+    "@capacitor/cli": "9.1.0",
     "electron": "44.11.6",
     "electron-builder": "26.18.0"
   },
