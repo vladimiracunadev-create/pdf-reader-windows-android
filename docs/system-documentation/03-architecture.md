@@ -42,7 +42,7 @@ flowchart TB
   APP --> LS[(localStorage)]
 ```
 
-`app.js` mantiene un único estado de sesión y enlaza eventos DOM. PDF.js se carga como módulo/worker local. `history-store.js` encapsula transacciones IndexedDB. Electron expone solo cinco operaciones por `contextBridge`; Android registra un plugin que lee la URI autorizada y devuelve Base64.
+`app.js` mantiene un único estado de sesión y enlaza eventos DOM. PDF.js se carga como módulo/worker local. `history-store.js` encapsula transacciones IndexedDB. Electron expone solo seis operaciones por `contextBridge`; Android registra un plugin que lee la URI autorizada y devuelve Base64.
 
 ## Secuencia de apertura
 

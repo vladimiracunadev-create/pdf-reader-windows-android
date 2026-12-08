@@ -6,8 +6,8 @@
 |---|---|---|
 | `package.json` | versión, scripts, dependencias, empaquetado | `0.4.0`, Node >=24, pnpm 11.19.0 |
 | `pnpm-lock.yaml` | resolución reproducible | lockfile único |
-| `capacitor.config.json` | identidad/shell Android | appId, `webDir=dist`, HTTPS, sin mixed content |
-| `android/variables.gradle` | matriz SDK/librerías | min 24, compile/target 36 |
+| `capacitor.config.json` | identidad/shell Android | appId, `webDir=dist`, HTTPS, sin mixed content, `SystemBars.insetsHandling=disable` |
+| `android/variables.gradle` | matriz SDK/librerías | min 26, compile/target 37 |
 | `android/app/build.gradle` | paquete y versión APK | versionCode 8, versionName 0.4.0 |
 | `AndroidManifest.xml` | actividades, intents y provider | launcher, VIEW PDF, FileProvider |
 | `.github/workflows/*.yml` | CI/CD | Node 24, Java 21, SDK 37, Build Tools 36 |

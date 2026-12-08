@@ -42,8 +42,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "system-documentation"
 OUTPUT = SOURCE / "pdf"
 VERSION = "0.4.0"
-RELEASE_REF = "v0.3.3"
-ANALYSIS_DATE = "2026-12-01"
+RELEASE_REF = "v0.4.0"
+ANALYSIS_DATE = "2026-12-08"
 
 
 def register_fonts() -> tuple[str, str, str]:

@@ -6,7 +6,7 @@
 |---|---|
 | Todos | Git, Node.js 24 o superior, pnpm 11 |
 | Windows | Windows 10/11 para empaquetar y probar Electron |
-| Android | JDK 21, Android SDK Platform 36 y Build Tools 36.0.0 |
+| Android | JDK 21, Android SDK Platform 37 y Build Tools 36.0.0 |
 | PDF de documentación | Python con ReportLab y Poppler para render/QA |
 
 El repositorio exige pnpm: `packageManager` fija 11.19.0 y `pnpm-lock.yaml` es el único lockfile JavaScript.
@@ -42,7 +42,7 @@ pnpm start:desktop
 pnpm build:windows
 ```
 
-El primero abre Electron; el segundo genera NSIS y portable en `release/windows/`, sin Authenticode en `0.3.3`.
+El primero abre Electron; el segundo genera NSIS y portable en `release/windows/`, sin Authenticode en `0.4.0`.
 
 ## Android
 

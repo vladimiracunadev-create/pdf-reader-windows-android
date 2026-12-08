@@ -44,7 +44,7 @@ Consulta -> minúsculas locales -> recorrido secuencial -> coincidencia por pág
 
 ## Compartir
 
-La app construye un texto con nombre del archivo, página, total y URL pública. Android usa `@capacitor/share`; Web usa `navigator.share`; el fallback abre `wa.me`. Nunca incluye bytes del PDF. El nombre puede ser sensible y solo sale tras una acción explícita.
+La app construye un texto con nombre del archivo, página, total y URL pública. El orden de intentos es Capacitor Share, portapapeles en Windows, `navigator.share` y por último WhatsApp Web. Nunca incluye bytes del PDF. El nombre puede ser sensible y solo sale tras una acción explícita.
 
 ## Eliminación
 

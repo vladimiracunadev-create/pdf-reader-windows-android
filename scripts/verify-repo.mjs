@@ -16,4 +16,5 @@ const gradle=await readFile('android/app/build.gradle','utf8');if(!gradle.includ
 const release=await readFile('.github/workflows/release.yml','utf8');for(const marker of ['assembleRelease','zipalign','apksigner','SHA256SUMS.txt'])if(!release.includes(marker))throw new Error(`Release Android incompleto: ${marker}`);
 const pages=await readFile('.github/workflows/pages.yml','utf8');if(!pages.includes('pages-dist'))throw new Error('Pages debe publicar landing + demo desde pages-dist');
 const docsGenerator=await readFile('scripts/generate-system-docs-pdf.py','utf8');if(!docsGenerator.includes('invariant=1'))throw new Error('La documentación PDF debe generarse de forma determinista');if(!docsGenerator.includes(`VERSION = "${pkg.version}"`))throw new Error('Versión del generador PDF inconsistente');
+for(const f of ['README.md','site/index.html'])for(const [,v] of (await readFile(f,'utf8')).matchAll(/PDF-Reader-Android-v(\d+\.\d+\.\d+)\.apk/g))if(v!==pkg.version)throw new Error(`${f} enlaza el APK ${v} y la versión es ${pkg.version}`);
 console.log('Estructura, alcance read-only, Android y documentación: OK');

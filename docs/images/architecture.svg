@@ -63,7 +63,7 @@
     <rect x="378" y="305" width="438" height="72" rx="14" fill="#1d2c4a" stroke="#3b82f6"/>
     <circle cx="412" cy="341" r="18" fill="#3157d5"/>
     <path d="M404 341 H420 M412 333 V349" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-    <text x="444" y="335" class="label">Mozilla PDF.js 6.3.289</text>
+    <text x="444" y="335" class="label">Mozilla PDF.js 6.5.438</text>
     <text x="444" y="358" class="body">Decodificación · páginas · texto</text>
 
     <path d="M597 377 V400" class="flow"/>
@@ -92,7 +92,7 @@
     <path d="M940 244 H960 V265 H940 Z M944 238 L947 233 M956 238 L959 233" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
     <text x="990" y="247" class="eyebrow" fill="#86efac">PLATAFORMA PRINCIPAL</text>
     <text x="990" y="274" class="label">Android 8+</text>
-    <text x="928" y="303" class="body">Capacitor + Kotlin · ACTION_VIEW · Share</text>
+    <text x="928" y="303" class="body">Capacitor + Java · ACTION_VIEW · Share</text>
 
     <rect x="904" y="351" width="304" height="104" rx="18" fill="#172b45" stroke="#38bdf8"/>
     <rect x="928" y="375" width="42" height="32" rx="5" fill="#0ea5e9"/>

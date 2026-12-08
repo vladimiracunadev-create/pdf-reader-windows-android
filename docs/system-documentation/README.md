@@ -1,9 +1,9 @@
 # Documentación integral de PDF Reader
 
 **Sistema:** PDF Reader
-**Versión analizada:** `0.4.0` (todavía sin tag; el último release publicado es `v0.3.4`, con evidencia en `reports/release-evidence-v0.3.4.md`)
+**Versión analizada:** `0.4.0` (release `v0.4.0` del 2026-12-08, evidencia en `reports/release-evidence-v0.4.0.md`)
 **Fecha de la revisión:** 2026-12-01
-**Estado:** validado contra código, configuración, pruebas y builds locales; no hay todavía artefactos `0.4.0` publicados
+**Estado:** validado contra código, configuración, pruebas y builds locales; los artefactos publicados se verificaron por hash y firma, no instalándolos
 
 Esta carpeta explica el producto desde tres perspectivas: visión general para personas no técnicas, referencia para desarrollo y operación, y trazabilidad profunda desde una función de usuario hasta el código y sus pruebas. La fuente primaria es el repositorio; cuando una afirmación procede de una inferencia se identifica expresamente.
 
@@ -49,7 +49,7 @@ Esta carpeta explica el producto desde tres perspectivas: visión general para p
 
 ## Evidencia de esta revisión
 
-Se revisaron núcleo, HTML/CSS, adaptadores Electron/Android, persistencia, scripts, Gradle, manifiesto y workflows. Para `v0.3.3` aprobaron 29 pruebas Node, 47 E2E Electron, 21 E2E Web localhost y 21 E2E Android locales. La auditoría de publicación se conserva en [`reports/release-evidence-v0.3.3.md`](../../reports/release-evidence-v0.3.3.md); el teléfono físico sigue no ejecutado.
+Se revisaron núcleo, HTML/CSS, adaptadores Electron/Android, persistencia, scripts, Gradle, manifiesto y workflows. Los resultados de `v0.4.0` y sus límites están en [`reports/release-evidence-v0.4.0.md`](../../reports/release-evidence-v0.4.0.md); el teléfono físico sigue no ejecutado.
 
 ## Pendientes que requieren validación externa
 

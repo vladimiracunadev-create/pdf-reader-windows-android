@@ -12,7 +12,7 @@
 | Historial no guarda | cuota IndexedDB/entorno privado | consola y almacenamiento del origen | liberar/borrar historial; lectura sigue disponible |
 | Historial abre elemento equivocado | colisión de metadatos | comparar nombre/tamaño/mtime | reabrir original; considerar hash futuro |
 | Android no existe | proyecto no generado | comprobar `android/` | `pnpm android:init`; revisar diff generado |
-| SDK/JDK no encontrado | toolchain incompleto | `java -version`, SDK Manager | JDK 21, Platform 36, Build Tools 36 |
+| SDK/JDK no encontrado | toolchain incompleto | `java -version`, SDK Manager | JDK 21, Platform 37, Build Tools 36 |
 | `android:sync` deja diff | fuentes/versiones desincronizadas | `git diff -- android` | revisar y versionar cambios intencionales |
 | Android no aparece como lector | intent/preferencia del OS | revisar manifiesto y Ajustes | abrir Configurar ahora; Android decide |
 | Intent Android falla >128 MiB | límite del plugin | tamaño del PDF/logcat | abrir desde flujo normal u optimizar archivo; no elevar sin medir RAM |

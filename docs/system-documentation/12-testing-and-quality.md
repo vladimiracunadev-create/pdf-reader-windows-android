@@ -17,20 +17,16 @@
 
 ## Resultado actual
 
-El 2026-09-28/29, para el release `v0.3.3` creado desde el commit `366a27ca6cceadf3599758a872cc920e4f939850`, se obtuvo:
+Para `v0.4.0` (2026-12-08, builds locales antes del tag):
 
 ```text
 pnpm check                            -> 29/29 Node; verify y 20 Markdown/20 PDF correctos
-pnpm qa:desktop-e2e                   -> 47/47 Electron; repetido sobre Portable y Setup públicos
-pnpm qa:web-e2e                       -> 21/21 Edge/Chromium localhost a 390x844
+pnpm qa:desktop-e2e                   -> 47/47 Electron
+pnpm qa:web-e2e                       -> 20 PASS; WEB-005A bloqueado por el navegador
 pnpm qa:android-e2e                   -> 21/21 APK debug en Android Emulator API 36.1
-APK firmado publicado                -> PASS black-box crítico tras instalación limpia
-CI 36514689572                        -> Web, Android y Windows PASS
-Pages 36514689616                     -> PASS
-Release 36514950301                   -> contrato, firma, paquetes y publicación PASS
 ```
 
-Las suites Web y Android recorren las 16 variantes PDF, acciones compuestas, errores recuperables, historial y paneles. Android añade pinza, doble toque, swipe, orientación y background/foreground mediante la APK instalada y DocumentsUI. El detalle actual está en `reports/pdf-functional-validation-2026-09-28.md`; la prueba en teléfono físico continúa **NO EJECUTADA**.
+El detalle, la verificación del release y lo no ejecutado están en `reports/release-evidence-v0.4.0.md`. La prueba en teléfono físico continúa **NO EJECUTADA**.
 
 ## Validación histórica de lectura
 

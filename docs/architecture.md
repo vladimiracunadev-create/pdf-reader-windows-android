@@ -15,7 +15,7 @@ PDF Reader comparte el mismo motor y la misma experiencia en las tres plataforma
 ## Decisiones
 
 - **Vanilla JS:** menos abstracción para un lector pequeño, superficie reducida y fácil auditoría.
-- **PDF.js:** motor consolidado y multiplataforma para render de PDF. La versión inicial fijada es `6.3.289` y el build usa la variante `legacy` para ampliar compatibilidad con WebView Android, además de CMaps/fuentes estándar cuando están disponibles.
+- **PDF.js:** motor consolidado y multiplataforma para render de PDF. La versión fijada es `6.5.438` y el build usa la variante `legacy` para ampliar compatibilidad con WebView Android, además de CMaps/fuentes estándar cuando están disponibles.
 - **Electron:** da asociación `.pdf`, instalador Windows y experiencia desktop.
 - **Capacitor:** reutiliza la misma UI en Android con shell nativo.
 - **Puentes mínimos:** Android aporta intents y la hoja de compartir; Windows aporta diálogos y configuración del sistema. El dominio permanece en JavaScript compartido.
@@ -40,4 +40,4 @@ PDF Reader comparte el mismo motor y la misma experiencia en las tres plataforma
 
 El documento se carga en memoria y una copia puede persistirse en IndexedDB. La cuota la decide el dispositivo y un fallo de persistencia no impide leer. PDF extremadamente grandes pueden requerir más RAM. El streaming parcial queda fuera de `v0.4.0`; las miniaturas sí se cargan bajo demanda en ventanas de 60 páginas.
 
-`@capacitor/share` conecta la acción explícita de compartir con la hoja nativa de Android. La capa web usa `navigator.share` y, cuando no está disponible, abre WhatsApp Web. El mensaje nunca contiene los bytes del PDF.
+`@capacitor/share` conecta la acción explícita de compartir con la hoja nativa de Android. El orden de intentos es Capacitor Share, portapapeles en Windows, `navigator.share` y por último WhatsApp Web. El mensaje nunca contiene los bytes del PDF.

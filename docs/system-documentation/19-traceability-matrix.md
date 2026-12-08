@@ -13,15 +13,15 @@
 | Historial de ocho | Historial | `saveHistoryDocument`, `listHistory` | IndexedDB documents | E2E de historial/eliminación; poda máxima por revisar | 07 | Parcial: falta borde de ocho |
 | Reanudar progreso | abrir/historial | save/restore state | localStorage + IndexedDB | E2E recarga/background y página restaurada | 07, 08 | Validado local |
 | Borrar historial | UI + confirmación | `clearAllHistory`, CRUD | elimina IndexedDB | E2E Electron; eliminación individual Web/Android | 07 | Parcial por superficie |
-| Compartir progreso, no PDF | botón Compartir | `buildShareText`, `shareReading` | ninguna | Node, Electron y hoja nativa APK release | 08, 09 | Parcial: fallback Web no ejecutado |
-| Android ACTION_VIEW | intent PDF | `MainActivity`, `getPendingPdf` | Blob local posterior | manifest/CI + APK release por UI black-box | 09 | Validado en emulador |
-| Lector predeterminado | diálogo | `offerDefaultReader`, `requestDefault` | flag por versión | UI black-box en APK release | 09 | Validado en emulador |
-| Windows selector/asociación | IPC/.pdf | `readPdf`, preload | ruta + Blob | Setup publicado instalado + 47 E2E | 09 | Validado local |
+| Compartir progreso, no PDF | botón Compartir | `buildShareText`, `shareReading` | ninguna | Node y Electron; hoja nativa APK release probada en `v0.3.3` | 08, 09 | Parcial: fallback Web no ejecutado |
+| Android ACTION_VIEW | intent PDF | `MainActivity`, `getPendingPdf` | Blob local posterior | manifest/CI; APK release por UI en `v0.3.3` | 09 | Validado en emulador en `v0.3.3` |
+| Lector predeterminado | diálogo | `offerDefaultReader`, `requestDefault` | flag por versión | UI en APK release `v0.3.3` | 09 | Validado en emulador en `v0.3.3` |
+| Windows selector/asociación | IPC/.pdf | `readPdf`, preload | ruta + Blob | 47 E2E; Setup instalado en `v0.3.3` | 09 | Validado local |
 | Solo lectura | toda la app | ausencia de APIs de escritura | originales externos | `verify-repo` | 01, 11 | Validado estructural |
 | Sin permisos Android sensibles | manifiesto/APK | `patch-android`, CI `aapt2` | no aplica | verify + CI APK | 11, 13 | Validado |
 | Tema | cabecera | `applyTheme`, `toggleTheme` | localStorage `theme` | E2E Electron/Web/Android | 05 | Validado local |
-| Pages | push main | build/pages workflow | artifact estático | Actions `36514689616`, HTTP 200 y versión 0.3.3 | 13 | Validado remoto |
-| Release firmado | tag `v0.3.3` | `release.yml` | GitHub Release | Actions `36514950301`, hashes, firma e instalación desde descarga | 13 | Validado por pipeline y black-box |
+| Pages | push main | build/pages workflow | artifact estático | Actions de `main` para `6c2a742` | 13 | Validado remoto |
+| Release firmado | tag `v0.4.0` | `release.yml` | GitHub Release | Actions `48098198783`: firma, metadatos y hashes; sin instalación | 13 | Validado por pipeline |
 
 ## Cobertura de requisitos
 

@@ -14,7 +14,7 @@ Un mismo núcleo HTML/CSS/JavaScript se empaqueta con Capacitor para Android y E
 
 ## Estado actual
 
-La versión analizada es `0.4.0`, todavía sin tag. Lo ejecutado sobre builds locales y sus límites está en `reports/release-evidence-v0.4.0.md`; no hay artefactos `0.4.0` publicados ni verificados. La prueba física Android permanece **NO EJECUTADA** y no se infiere del emulador.
+La versión analizada es `0.4.0`, publicada el 2026-12-08. Lo ejecutado y sus límites están en `reports/release-evidence-v0.4.0.md`; los artefactos publicados no se instalaron ni ejecutaron. La prueba física Android permanece **NO EJECUTADA** y no se infiere del emulador.
 
 ## Fortalezas
 
