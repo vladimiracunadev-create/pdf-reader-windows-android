@@ -51,7 +51,7 @@
     "@capacitor/android": "9.1.0",
     "@capacitor/assets": "4.0.0",
     "@capacitor/cli": "9.1.0",
-    "electron": "44.12.1",
+    "electron": "44.12.2",
     "electron-builder": "26.18.0"
   },
   "build": {
